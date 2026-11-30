@@ -1217,3 +1217,5 @@ button.pf-av:active { transform: scale(.95); }
 .mp-slots::-webkit-scrollbar-thumb:hover {
   background: var(--lime);
 }
+.skill-bar.is-darkforest { background: rgba(12, 24, 22, 0.85); border-color: #3d6b58; }
+.skill-bar.is-darkforest .skill-fill { background: linear-gradient(90deg, #1f5c47, #b8293d); }
