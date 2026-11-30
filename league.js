@@ -43,7 +43,8 @@
      coduongtaokhong: {crystal: 75, coin: 500},
      trieucomeback: {crystal: 50, coin: 600},
      trumxebuyt33: {crystal: 50, coin: 700},
-     trieuprime: {crystal: 250, coin: 500}
+     trieuprime: {crystal: 250, coin: 500},
+     darkforest: {crystal: 50, coin: 600}
   };
   const GIFT_FETCH_TIMEOUT = 6000; // chờ tối đa 6 giây khi hỏi Firebase
 
