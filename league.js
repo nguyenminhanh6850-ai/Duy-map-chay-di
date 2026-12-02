@@ -45,7 +45,8 @@
      trumxebuyt33: {crystal: 50, coin: 700},
      trieuprime: {crystal: 250, coin: 500},
      darkforest: {crystal: 50, coin: 600},
-     duyquandoi: {crystal: 35, coin: 1000}
+     duyquandoi: {crystal: 35, coin: 1000},
+     vietsiume: {crystal: 35, coin: 700}
   };
   const GIFT_FETCH_TIMEOUT = 6000; // chờ tối đa 6 giây khi hỏi Firebase
 
