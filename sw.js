@@ -1,4 +1,4 @@
-const CACHE_NAME = 'duy-map-chay-di-v27.01';
+const CACHE_NAME = 'duy-map-chay-di-v27.02';
 
 // 1. Cài đặt Service Worker ngay lập tức
 self.addEventListener('install', (event) => {
