@@ -306,7 +306,8 @@
   };
   const upgradeShowcaseInfo = {
     duy: { image: 'assets/nhan-vat.png', skill: 'HÀNH QUÂN', baseCooldown: 36, upgradedCooldown: 30, baseDuration: 12, upgradedDuration: 15, description: 'Miễn nhiễm chướng ngại vật trong thời gian kỹ năng.' },
-    trong: { image: 'assets/trong-set.png', skill: 'SẤM SÉT', baseCooldown: 40, upgradedCooldown: 35, baseDuration: 15, upgradedDuration: 18, description: 'Gọi sét phá hủy chướng ngại vật và miễn nhiễm va chạm trong thời gian kỹ năng.' },
+    trong: { image: 'assets/trong-set.png', skill: 'SẤM SÉT', baseCooldown: 40, upgradedCooldown: 35, baseDuration: 15, upgradedDuration: 18, description: 'Gọi sét phá hủy chướng ngại vật và miễn nhiễm va chạm trong thời gian kỹ năng.',
+      skinSkill: 'KHỞI NGHĨA PTT', skinDescription: 'Bệ Cờ PTT mỗi 1.000m (Lv2: 850m), mỗi lần chạm mốc kế tiếp +100m (tối đa 12 lần). Khởi Nghĩa 15s (Lv3: 18s), cuối chiêu có đòn Tam Long Hợp Kích. Sau chiêu: 8s Hộ Vệ đỡ đòn 1 lần và kỹ năng chủ động HÓA VAI 4,5s.' },
     murat: { image: 'assets/mu-rat.png', skill: 'LƯỚT LƯỚT', baseCooldown: 36, upgradedCooldown: 30, baseDuration: 15, upgradedDuration: 18, description: 'Hóa thành bóng ma và lướt xuyên qua chướng ngại vật.' },
     toduy: { image: 'assets/to-duy.png', skill: 'NINJA', baseCooldown: 25, upgradedCooldown: 22, baseDuration: 8, upgradedDuration: 13, description: 'Thụ động: tự kích hoạt, katana chém đứt đôi mọi chướng ngại phía trước. Bản gốc: ở 0,4 giây cuối chiêu Ninja, tung nhát trảm rộng quét sạch mọi vật cản (trừ bạt nhún) và lấp đầy hố nước phía trước.' },
     duyquandoi: { image: 'assets/duy-quan-doi.png', skill: 'CHI VIỆN', baseCooldown: 38, upgradedCooldown: 33, baseDuration: 16, upgradedDuration: 19, description: 'Miễn nhiễm va chạm, gọi 2 Duy Hành quân hộ tống; hết chiêu, +1 đồng đội ở lại hộ vệ vĩnh viễn (tối đa 2 người). Mỗi đồng đội hộ vệ đang có sẵn sẽ làm tăng +5 giây hồi chiêu cho chu kỳ kế tiếp.' },
@@ -390,6 +391,8 @@
   //  • Bỏ hoàn toàn sấm sét. Cứ mỗi 1.000m (Lv2: 850m; trận Boss: mỗi 24s tự rơi) sinh 1 "Bệ Cắm Cờ PTT" trên mặt đường.
   //  • Chạm Bệ Cờ → KHỞI NGHĨA PTT 15s (Lv3: 18s; 🔋 +15%; Boss -50%): Trọng Riding dẫn đầu +55px húc văng vật cản & lấp hố nước,
   //    Trọng Noble giữa cầm cờ PTT, Trọng "Sét" bọc hậu -48px; miễn nhiễm 100% (qua IMMUNE_SKILL_CHARS) + 0,6s hạ cánh an toàn.
+  //  • V28.1: mốc Bệ Cờ cộng dồn +100m mỗi lần chạm (tối đa 12 lần, không tính Boss) · 1,2s cuối Khởi Nghĩa: đòn kết trận "Tam Long Hợp Kích" (sóng kiếm khí 450px).
+  //  • V28.1: hết Khởi Nghĩa → 8s HỘ VỆ (2 bản sao bám theo, đỡ đòn 1 lần rồi rút) · nút HÓA VAI (E/S) → 4,5s hóa Trọng Riding / Trọng "Sét" (50/50) + 0,6s hạ cánh.
   //  • Mọi hiệu ứng dùng Math.random / vfxRandom, KHÔNG dùng window.gameRand → không lệch seed Solo 1v1.
   // =====================================================================
   const trongNobleOn = (key = selectedCharacter) => key === 'trong' && !tpCopy && !!owned.trongSkin && !!equippedSkin.trong;
@@ -399,8 +402,8 @@
   tnSprite.onerror = () => console.error('Không tải được ảnh Trọng Noble: ' + TRONG_NOBLE_SRC);
   tnSprite.src = TRONG_NOBLE_SRC;
   const TRONG_NOBLE_NEXT = {
-    2: { title: 'Cột Mốc Gần Hơn', desc: 'Giảm mốc sinh Bệ Cắm Cờ PTT từ 1.000m xuống 850m.' },
-    3: { title: 'Ngọn Cờ Bền Bỉ', desc: 'Tăng thời gian duy trì Khởi Nghĩa PTT từ 15 lên 18 giây.' },
+    2: { title: 'Cột Mốc Gần Hơn', desc: 'Giảm mốc sinh Bệ Cắm Cờ PTT từ 1.000m xuống 850m (mỗi lần chạm Bệ Cờ, mốc kế tiếp +100m, tối đa 12 lần).' },
+    3: { title: 'Ngọn Cờ Bền Bỉ', desc: 'Tăng Khởi Nghĩa PTT từ 15 lên 18 giây — cuối chiêu có đòn Tam Long Hợp Kích, sau chiêu có 8 giây Hộ Vệ và kỹ năng chủ động Hóa Vai 4,5s.' },
     4: { title: 'Chống chịu +1', desc: 'Chịu được thêm một lần va chạm trong mỗi lượt.' }
   };
   const TN_MILESTONE = 1000, TN_MILESTONE_LV2 = 850;   // mốc mét sinh Bệ Cờ
@@ -408,10 +411,27 @@
   const TN_RIDER_DX = 55, TN_REAR_DX = -48;             // Trọng Riding dẫn đầu +55px · Trọng "Sét" bọc hậu -48px
   const TN_GRACE = 0.6;                                 // bất tử hạ cánh sau Khởi Nghĩa (giây)
   const TN_POLE_X = 0.195;                              // đỉnh cán tre nằm ở 19,5% chiều ngang ảnh (đỉnh ảnh)
-  const tnMilestone = (key = 'trong') => ((upgrades[key] || 1) >= 2 ? TN_MILESTONE_LV2 : TN_MILESTONE);
+  const TN_STACK_STEP = 100, TN_STACK_MAX = 12;         // mỗi lần chạm Bệ Cờ: mốc kế tiếp +100m, tối đa 12 lần (+1.200m)
+  const TN_GUARD = 8, TN_GUARD_WARN = 2;                // cửa sổ Hộ Vệ sau Khởi Nghĩa (giây) · 2s cuối nhấp nháy cảnh báo
+  const TN_FORM = 4.5, TN_FORM_GRACE = 0.6, TN_ABSORB_GRACE = 0.8;   // Hóa Vai 4,5s · bất tử hạ cánh 0,6s · bất tử sau đỡ đòn 0,8s
+  const TN_FINALE = 1.2, TN_FINALE_RANGE = 450;         // đòn kết trận Tam Long Hợp Kích: 1,2s cuối · sóng kiếm khí 450px
+  const tnBase = (key = 'trong') => ((upgrades[key] || 1) >= 2 ? TN_MILESTONE_LV2 : TN_MILESTONE);
+  const tnMilestone = (key = 'trong') => tnBase(key) + TN_STACK_STEP * tnStack;   // mốc hiện tại = mốc gốc + 100m × số lần đã chạm
   let tnNextMark = TN_MILESTONE, tnPending = false, tnBossTimer = TN_BOSS_DROP;
   let tnPedestals = [], tnWasActive = false, tnGraceUntil = 0, tnFx = [];
-  const tnGraceNow = () => trongNobleOn() && state === 'running' && elapsedRun < tnGraceUntil;
+  let tnStack = 0;                                       // số lần chạm Bệ Cờ thành công (cộng dồn mốc mét)
+  let tnGuard = false, tnGuardUntil = 0;                 // cửa sổ Hộ Vệ 8s
+  let tnForm = null, tnFormUntil = 0, tnFormLen = 0, tnFormTimer = 0, tnFormPrevGround = true;   // Hóa Vai: 'rider' | 'set'
+  let tnFinaleFired = false, tnWave = null, tnBanner = null, tnSummon = null, tnCarpetPhase = 0;
+  const tnFormNow = () => trongNobleOn() && state === 'running' && tnForm !== null && elapsedRun < tnFormUntil;
+  const tnGuardNow = () => trongNobleOn() && state === 'running' && tnGuard && elapsedRun < tnGuardUntil && !(skillTriggered && elapsedRun < skillActiveUntil);
+  const tnGraceNow = () => trongNobleOn() && state === 'running' && (elapsedRun < tnGraceUntil || tnFormNow());   // bất tử: hạ cánh / sau đỡ đòn / đang Hóa Vai
+  const tnFormSeconds = () => {   // 4,5s · 🔋 +15% · Boss -50%
+    let v = TN_FORM;
+    if (durationRun) v = Math.round(v * 1.15 * 10) / 10;
+    if (bossMode) v = Math.round(v * window.GameBridge.boss.cfg.skillMult * 10) / 10;
+    return v;
+  };
   const tnActiveNow = () => trongNobleOn() && state === 'running' && skillTriggered && elapsedRun < skillActiveUntil;
   const TAN_NIKA_SRC = 'assets/tan-nika.png';
   // Mô tả nâng cấp thật của Tân Nika (hiện trên thẻ nhân vật khi đang mặc skin)
@@ -804,7 +824,7 @@
       const isPhat = key === 'phat';
       const isBB = key === 'buibang';
       const isMessi = key === 'messi';   // [MESSI]
-    const cdText = tnOn ? `${tnMilestone(key)}m` : isMessi ? 'NỘI TẠI' : isBB ? `CHỦ ĐỘNG · PHẠT ${skillInterval(key)}s` : isPhat ? `${phatNeed()} NỘ` : (key === 'duongtao' ? `${skillInterval(key)}s · ${dtFmtCd(dtPunchCd(key))}s` : (tdOn ? `${skillInterval(key)}s · ${tdSlashCd(key)}s` : (timed ? `${skillInterval(key)}s` : '—')));
+    const cdText = tnOn ? `${tnBase(key)}m +100` : isMessi ? 'NỘI TẠI' : isBB ? `CHỦ ĐỘNG · PHẠT ${skillInterval(key)}s` : isPhat ? `${phatNeed()} NỘ` : (key === 'duongtao' ? `${skillInterval(key)}s · ${dtFmtCd(dtPunchCd(key))}s` : (tdOn ? `${skillInterval(key)}s · ${tdSlashCd(key)}s` : (timed ? `${skillInterval(key)}s` : '—')));
       const durText = tnOn ? `${skillDuration(key)}s` : tpOn ? `${tpRange()[0]}–${tpRange()[1]}s` : isMessi ? `${skillDuration(key)}s` : isBB ? `${bbMaxPin()} ĐIỆN` : isPhat ? `${skillDuration(key)}s` : (timed ? `${skillDuration(key)}s${key === 'tien' ? ' · +1 NHẢY' : ''}` : (key === 'tien' ? '+2 NHẢY' : '+1 NHẢY'));
       const pips = [1, 2, 3, 4].map(n => `<i class="pip ${n <= lv ? 'on' : ''}"></i>`).join('') + '<i class="pip soon" title="Level 5 · Coming Soon"></i>';
       let upgradeBtn;
@@ -818,6 +838,7 @@
         <div class="card-art">${skinOn ? '<div class="trio-art" style="display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;padding:6px 4px;box-sizing:border-box"><img src="assets/trong-set.png" alt="Trọng Sét" style="height:82%;width:auto;max-width:34%;object-fit:contain"><img src="assets/tien.png" alt="Tiến" style="height:88%;width:auto;max-width:34%;object-fit:contain"><img src="assets/nhan-vat.png" alt="Duy" style="height:82%;width:auto;max-width:34%;object-fit:contain"></div>' : `<img src="${tnOn ? TRONG_NOBLE_SRC : tpOn ? TRIEU_PRIME_SRC : nikaOn ? TAN_NIKA_SRC : tdOn ? TODUY_BUDDHA_SRC : info.image}" alt="${charName(key)}">`}<span class="card-lv px">LV ${lv}</span>${key === 'tan' && owned.tanSkin ? '<span class="skin-badge-nika">SKIN S+ LIMITED</span>' : ''}${key === 'toduy' && owned.toduySkin ? '<span class="skin-badge-nika">SKIN S+ LIMITED</span>' : ''}${key === 'trieu' && owned.trieuSkin ? '<span class="skin-badge-nika">SKIN S+ LIMITED</span>' : ''}${key === 'trong' && owned.trongSkin ? '<span class="skin-badge-nika">SKIN S+ COLLAB</span>' : ''}</div>
         <h3 class="card-name">${charName(key)}</h3>
         <p class="card-skill">✦ ${charSkillName(key)}</p>
+        ${tnOn ? `<p class="card-next">${upgradeShowcaseInfo.trong.skinDescription}</p>` : ''}
         <div class="card-stats">
           <div class="card-stat"><span>${isPhat ? 'NỘ CẦN' : tnOn ? 'MỐC BỆ CỜ' : 'HỒI CHIÊU'}</span><b>${cdText}</b></div>
           <div class="card-stat"><span>KỸ NĂNG</span><b>${durText}</b></div>
@@ -851,7 +872,7 @@
       updateLobby();
       renderCharacterCards();
       playUiSound('select');
-      if (skinKey === 'trong') showToast(equippedSkin.trong ? 'ĐÃ MẶC SKIN TRỌNG NOBLE: chạm Bệ Cờ PTT mỗi 1.000m để KHỞI NGHĨA — Trọng Riding dẫn đầu, Trọng “Sét” bọc hậu!' : 'ĐÃ THÁO SKIN: Trọng dùng lại Sấm Sét.');
+      if (skinKey === 'trong') showToast(equippedSkin.trong ? 'ĐÃ MẶC SKIN TRỌNG NOBLE: chạm Bệ Cờ PTT (mỗi 1.000m, +100m mỗi lần chạm) để KHỞI NGHĨA — hết chiêu có 8s Hộ Vệ và nút HÓA VAI!' : 'ĐÃ THÁO SKIN: Trọng dùng lại Sấm Sét.');
       else if (skinKey === 'tan') showToast(equippedSkin.tan ? 'ĐÃ MẶC SKIN TÂN NIKA: hồi chiêu dài hơn nhưng duy trì lâu, hóa thân ép bẹp mọi vật cản!' : 'ĐÃ THÁO SKIN: Tân dùng lại Ném chổi.');
       else if (skinKey === 'trieu') showToast(equippedSkin.trieu ? 'ĐÃ MẶC SKIN TRIỀU PRIME: VUA THỰC HÀNH — bấm nút / phím E · S để quay trúng kỹ năng của 1 trong 14 nhân vật!' : 'ĐÃ THÁO SKIN: Triều dùng lại Vua Lý Thuyết.');
       else if (skinKey === 'toduy') showToast(equippedSkin.toduy ? 'ĐÃ MẶC SKIN TÔ DUY BUDDHA: Vạn Phật Trảm Không (E / S) + Cân Đẩu Vân · Chân Long Hộ Thể!' : 'ĐÃ THÁO SKIN: Tô Duy dùng lại Ninja.');
@@ -999,9 +1020,19 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
   // ---------- News: bảng tin cập nhật ----------
   const NEWS_POSTS = [
     {
+      version: 'V28.0', title: 'Skin S+ Collab · Trọng Noble × PTT Play', date: '05/12/2026',
+      items: [
+        '🚩 <b>Skin S+ Collab · Trọng Noble</b> (hợp tác cùng <b>PTT Play</b>) cho <b>Trọng “Sét”</b>: bỏ hoàn toàn Sấm Sét, cứ mỗi <b>1.000m</b> (Lv2: <b>850m</b>) xuất hiện <b>Bệ Cắm Cờ PTT</b> trên mặt đường — chạm vào để <b>KHỞI NGHĨA PTT</b> <b>15 giây</b> (Lv3: <b>18 giây</b>, 🔋 +15%, trận Boss -50%). Mỗi lần chạm Bệ Cờ thành công (không tính trận Boss), mốc mét kế tiếp <b>tăng thêm +100m</b>, cộng dồn tối đa <b>12 lần</b> (+1.200m) và reset khi bắt đầu ván mới.',
+        '👑 <b>Trận Đồ Tam Trọng</b>: <b>Trọng Riding</b> dẫn đầu (+55px) húc văng vật cản và lấp hố nước, <b>Trọng “Sét”</b> bọc hậu (-48px), Trọng Noble cầm cờ PTT ở giữa — cả đội miễn nhiễm va chạm. Hiệu ứng mới: 2 cột sáng triệu hồi + banner thư pháp <b>“KHỞI NGHĨA PTT”</b>, thảm đỏ hoàng gia dưới chân đội hình, dây sét liên kết Sét → cờ → mũi ngựa và cung xung kích xé gió phía trước.',
+        '🐉 <b>Tam Long Hợp Kích</b>: ở <b>1,2 giây cuối</b> Khởi Nghĩa, cả ba dồn sáng vào lá cờ rồi tung <b>sóng kiếm khí hình cung</b> đỏ viền vàng lao <b>450px</b> phía trước, chém bay mọi vật cản và lấp hố nước để mở đường cho pha Hộ Vệ.',
+        '🛡️ <b>Hộ Vệ 8 giây</b>: hết Khởi Nghĩa, Trọng Riding và Trọng “Sét” tiếp tục bám theo (không còn miễn nhiễm), nhấp nháy cảnh báo ở <b>2 giây cuối</b> rồi rút lui. Nếu Trọng Noble va chạm hoặc rơi hố nước, <b>1 bản sao đỡ đòn thay (đúng 1 lần)</b> kèm <b>0,8s</b> bất tử, sau đó cả hai rút lui.',
+        '⚔️ <b>Kỹ năng chủ động · HÓA VAI</b> (nút trên màn hình hoặc phím <b>E / S</b>, chỉ có trong 8 giây Hộ Vệ): ngẫu nhiên 50/50 hóa thành <b>Trọng Riding</b> (tự phóng Sét Gầm + xung chấn tiếp đất) hoặc <b>Trọng “Sét”</b> (sấm sét liên tục trong tầm <b>360px</b>) trong <b>4,5 giây</b> (🔋 +15%, Boss -50%), miễn nhiễm va chạm và lấp hố nước. Hết giờ quay lại Trọng Noble với <b>0,6s</b> bất tử hạ cánh. Chạm Bệ Cờ mới khi đang Hộ Vệ / Hóa Vai sẽ kích hoạt lại Khởi Nghĩa ngay.'
+      ]
+    },
+    {
       version: 'V27.3', title: 'Erica Field · Cân Bằng Map · Dark Forest & Bãi Biển', date: '03/12/2026',
       items: [
-        '🌸 <b>Map giới hạn · Erica Field</b>: cao nguyên hoa Erica tím hồng xuất hiện trong thời gian có hạn. Sự kiện <b>Hành Quân</b> nay dùng đúng hình ảnh <b>Duy Quân đội</b> cho cả đoàn hành quân ở hậu cảnh lẫn tiền cảnh. Chữ <b>Easter Egg</b> trên đồi hoa cũng được sửa: hoa không còn mọc đè lên chữ, vẫn giữ đủ hoa ở đỉnh và chân đồi.',
+        '🌸 <b>Map Erica Field</b>: cao nguyên hoa Erica tím hồng xuất hiện trong thời gian có hạn. Sự kiện <b>Hành Quân</b> nay dùng đúng hình ảnh <b>Duy Quân đội</b> cho cả đoàn hành quân ở hậu cảnh lẫn tiền cảnh. Chữ <b>Easter Egg</b> trên đồi hoa cũng được sửa: hoa không còn mọc đè lên chữ, vẫn giữ đủ hoa ở đỉnh và chân đồi.',
         '🏍️ <b>VFX mới · Dương Tào</b>: xe bốc đầu được thay bằng <b>Yamaha Jupiter FI RC (Đen - Vàng)</b> — mâm đúc 5 chấu, phanh đĩa trước, phuộc sau bình dầu vàng, mỏ cày và ốp đầu đèn vàng, tem chữ V, mũ bảo hiểm đỏ treo cổ xe, ống xả ốp bạc. Dương Tào đội mũ 3/4 đen viền vàng, dàn áo có viền sáng mảnh để nổi rõ trên map tối.'
       ]
     },
@@ -3035,7 +3066,7 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
     window.GameBridge.boss.onRunStart();
     { const nikaRun = selectedCharacter === 'tan' && tanNikaOn('tan'); setMusicTrack(nikaRun ? 'nika' : 'default', nikaRun); }   // V25: nhạc độc quyền Tân Nika từ đầu trận
     if (!bossMode) {
-      showToast(runItemsToast() || (trongNobleOn() ? 'TRỌNG NOBLE: cứ mỗi ' + fmt(tnMilestone()) + 'm sẽ có Bệ Cờ PTT — chạm vào để KHỞI NGHĨA!' : selectedCharacter === 'phat' ? 'PHÁT: vượt chướng ngại & chạy 250m để tích Nộ — đủ Nộ thì bấm nút ⚡ hoặc phím E / S!' : selectedCharacter === 'quang' ? 'QUANG: GOD RIDER là kỹ năng chủ động — bấm nút mô tô hoặc E / S khi sẵn sàng!' : selectedCharacter === 'messi' ? 'MESSI: chạm xe buýt thường để lên lái — miễn nhiễm va chạm, hất văng vật cản. Chạm thêm 1 xe buýt nữa để nối chuyến!' : selectedCharacter === 'buibang' ? 'BÙI BẰNG: bấm nút 🚗 hoặc phím E / S để lái VF 3 — miễn nhiễm va chạm, pin tụt dần, hết pin sẽ QUÁ TẢI!' : selectedCharacter === 'duongtao' ? 'DƯƠNG TÀO: bấm nút 👊 hoặc phím E / S để đấm văng 1 vật cản gần nhất. Bốc đầu nón 3/4 sẽ tự kích hoạt theo chu kỳ!' : selectedCharacter === 'trongriding' ? 'TRỌNG RIDING: đang cưỡi ngựa, Sét Gầm tự kích hoạt khi thanh đầy. Va chạm khi cưỡi thì bỏ ngựa chạy lấy người!' : 'Tập trung nhé — City hoặc Bãi Biển mở ở 3.000 điểm. Mỗi nhân vật có tuyệt chiêu riêng.'));
+      showToast(runItemsToast() || (trongNobleOn() ? 'TRỌNG NOBLE: cứ mỗi ' + fmt(tnMilestone()) + 'm sẽ có Bệ Cờ PTT (mỗi lần chạm +100m) — chạm vào để KHỞI NGHĨA!' : selectedCharacter === 'phat' ? 'PHÁT: vượt chướng ngại & chạy 250m để tích Nộ — đủ Nộ thì bấm nút ⚡ hoặc phím E / S!' : selectedCharacter === 'quang' ? 'QUANG: GOD RIDER là kỹ năng chủ động — bấm nút mô tô hoặc E / S khi sẵn sàng!' : selectedCharacter === 'messi' ? 'MESSI: chạm xe buýt thường để lên lái — miễn nhiễm va chạm, hất văng vật cản. Chạm thêm 1 xe buýt nữa để nối chuyến!' : selectedCharacter === 'buibang' ? 'BÙI BẰNG: bấm nút 🚗 hoặc phím E / S để lái VF 3 — miễn nhiễm va chạm, pin tụt dần, hết pin sẽ QUÁ TẢI!' : selectedCharacter === 'duongtao' ? 'DƯƠNG TÀO: bấm nút 👊 hoặc phím E / S để đấm văng 1 vật cản gần nhất. Bốc đầu nón 3/4 sẽ tự kích hoạt theo chu kỳ!' : selectedCharacter === 'trongriding' ? 'TRỌNG RIDING: đang cưỡi ngựa, Sét Gầm tự kích hoạt khi thanh đầy. Va chạm khi cưỡi thì bỏ ngựa chạy lấy người!' : 'Tập trung nhé — City hoặc Bãi Biển mở ở 3.000 điểm. Mỗi nhân vật có tuyệt chiêu riêng.'));
     }
     updateHud();
   }
@@ -5330,6 +5361,7 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
     if (vietGraceNow()) return;   // [VIỆT] 1,5s bất tử sau Quay Ngược Thời Gian
     if (isRider() && riderInvulnActive()) return;                 // Trọng Riding: vừa bỏ ngựa, 1 giây bất tử
     if (isRider() && riderMounted && !bossMode) { pit.absorbed = true; riderBailOut(); return; } // cưỡi ngựa: nhảy vọt khỏi hố
+    if (tnGuardTakeHit(pit, true)) return;   // V28.1: Hộ Vệ đỡ đòn khẩn cấp (nảy khỏi hố nước)
     if (phatAutoSave()) { pit.absorbed = true; return; } // Phát đang đầy Nộ: tự kích hoạt cứu nguy
     if (onghaiDuyTakeHit(pit)) return;   // Ông Hai: Duy đỡ đòn / bất tử ngắn
     burst(player.x + player.width * 0.5, groundY - 2, 16, false, '#9be4ff');
@@ -9042,6 +9074,7 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
                 player.x + player.width * 0.28 < obstacle.x + obstacle.w &&
                 player.y + player.height <= obstacle.y + 16) return;
             if (rainbowActive()) { knockRainbow(obstacle); return; }   // [L4] bất tử cầu vồng: hất văng
+            if (tnGuardTakeHit(obstacle, false)) return;   // V28.1: Hộ Vệ đỡ đòn khẩn cấp (1 lần)
             if (phatAutoSave()) { obstacle.ignored = true; return; } // Phát đầy Nộ: tự kích hoạt cứu nguy
             if (isRider() && riderInvulnActive()) return;             // Trọng Riding: vừa bỏ ngựa, 1 giây bất tử
             if (isRider() && riderMounted && !bossMode) {             // đang cưỡi: bỏ ngựa, không mất giáp / khiên
@@ -9074,7 +9107,7 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
         });
       }
       if (!bossMode) updateRainbowItems(dt);   // [L4] di chuyển + nhặt Sò Nui 7 Màu
-      window.GameBridge.boss?.update(dt, skillActive);
+      window.GameBridge.boss?.update(dt, skillActive || tnFormNow());
       lightningFlash = Math.max(0, lightningFlash - dt);
     }
 
@@ -10969,6 +11002,7 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
     if (toduyBuddhaOn() && state === 'running') { drawToDuyAura(skillActive); drawToDuyCloud(false); }   // V26: Vòng Luân Hồi Phật Quang + Cân Đẩu Vân
     drawMessiRam();   // [MESSI] xe buýt lao húc Boss
     if (tnActiveNow()) drawTnBack();   // V28: hào quang + Trọng "Sét" bọc hậu
+    else if (tnGuardNow()) drawTnGuardBack();   // V28.1: vòng ma pháp + Trọng "Sét" hộ vệ
     const shadowW = player.width * (player.onGround ? 0.78 : 0.55);
     ctx.fillStyle = `rgba(48, 82, 45, ${player.onGround ? .16 : .08})`;
     ctx.beginPath(); ctx.ellipse(player.x + player.width * .48, groundY + 2, shadowW / 2, 4, 0, 0, Math.PI * 2); ctx.fill();
@@ -11005,6 +11039,9 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
     else if (toduyBuddhaOn() && tdSprite.complete && tdSprite.naturalWidth > 0) {
       drawToDuyBuddhaBody();   // V26: Tô Duy Buddha
     }
+    else if (tnFormNow()) {
+      drawTnFormBody();   // V28.1: Hóa Vai — Trọng Noble tạm ẩn
+    }
     else if (trongNobleOn() && tnSprite.complete && tnSprite.naturalWidth > 0) {
       drawTrongNobleBody();   // V28: Trọng Noble
     }
@@ -11027,6 +11064,7 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
     }
     if (skillActive && selectedCharacter === 'murat') ctx.restore();
     if (tnActiveNow()) drawTnFront();   // V28: Trọng Riding dẫn đầu + cờ PTT
+    else if (tnGuardNow()) drawTnGuardFront();   // V28.1: Trọng Riding hộ vệ
     drawTanNikaBuildup(skillActive);   // V25: khói / mây tích tụ khi đang hồi chiêu
     if (toduyBuddhaOn() && state === 'running') drawToDuyCloud(true);   // V26: cụm mây phía trước chân
     if (tienSquadFront && tienSquadFront.sprite.complete && tienSquadFront.sprite.naturalWidth > 0) {
@@ -11040,8 +11078,11 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
   // V28 — TRỌNG NOBLE: logic Bệ Cắm Cờ PTT + KHỞI NGHĨA PTT + VFX canvas
   // =====================================================================
   function tnResetRun() {
+    tnStack = 0;   // V28.1: reset bộ đếm cộng dồn mốc mét khi bắt đầu ván mới
     tnNextMark = tnMilestone(); tnPending = false; tnBossTimer = TN_BOSS_DROP;
     tnPedestals = []; tnWasActive = false; tnGraceUntil = 0; tnFx = [];
+    tnGuard = false; tnGuardUntil = 0; tnForm = null; tnFormUntil = 0; tnFormLen = 0; tnFormTimer = 0;
+    tnFinaleFired = false; tnWave = null; tnBanner = null; tnSummon = null; tnCarpetPhase = 0;
   }
   function tnRiderGeom() {
     const img = riderHorseImg;
@@ -11068,31 +11109,181 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
     if (lightningCooldown <= 0) { lightningCooldown = 0.12; playTone(vfxRandom(180, 280), 0.07, 'sawtooth', 0.03); }
   }
   function tnActivate(p) {
+    tnGuard = false; tnForm = null; tnGraceUntil = 0; tnFinaleFired = false;   // V28.1: chạm Bệ Cờ mới → kết thúc trạng thái phụ, kích hoạt lại Khởi Nghĩa
+    if (!bossMode && tnStack < TN_STACK_MAX) { tnStack++; tnNextMark += TN_STACK_STEP; }   // V28.1: mốc kế tiếp +100m (tối đa 12 lần, không tính Boss)
     skillTriggered = true;
     skillActiveUntil = elapsedRun + skillDuration('trong');   // 15s · Lv3 18s · 🔋 +15% · Boss -50%
     runSkillCount++; window.LimitedEvent?.onSkillUse?.(runSkillCount);
     tnFx.push({ type: 'ring', x: p.x + p.w / 2, y: groundY - 10, life: 0.6, max: 0.6, rmax: 150 });
+    tnFx.push({ type: 'ring', x: player.x + player.width / 2, y: groundY - 6, life: 0.9, max: 0.9, rmax: 280, color: '#ff3b4a' });
+    tnBanner = { life: 1.5, max: 1.5 };
+    tnSummon = { life: 0.95, max: 0.95 };
     burst(p.x + p.w / 2, p.y + p.h * 0.4, 22, false, '#ffd34d');
-    screenShake = Math.max(screenShake, 0.12);
+    screenShake = Math.max(screenShake, 0.16);
+    lightningFlash = Math.max(lightningFlash, 0.2);
     phatPopup('KHỞI NGHĨA PTT!', '#ffd34d');
-    showToast(`🚩 KHỞI NGHĨA PTT: Trọng Riding dẫn đầu, Trọng “Sét” bọc hậu — miễn nhiễm va chạm trong ${skillDuration('trong')} giây!`);
+    showToast(`🚩 KHỞI NGHĨA PTT: Trọng Riding dẫn đầu, Trọng “Sét” bọc hậu — miễn nhiễm va chạm trong ${skillDuration('trong')} giây!${!bossMode && tnStack < TN_STACK_MAX ? ` Mốc Bệ Cờ kế tiếp: ${fmt(tnMilestone())}m.` : ''}`);
     playTone(220, 0.22, 'sawtooth', 0.05);
     playTone(660, 0.18, 'triangle', 0.04);
+  }
+  function tnMakeX(cx, cy) {   // tia sét chữ X đỏ–vàng–xanh (đường zic-zac dựng 1 lần)
+    const s = 72;
+    return { type: 'x', x: cx, y: cy, life: 0.5, max: 0.5, bolts: [
+      { pts: makeZigzag(cx - s, cy - s, cx + s, cy + s, 8, 12), w: 3.2, colors: ['#ff3b4a', '#ffb300', '#fff3b0'] },
+      { pts: makeZigzag(cx + s, cy - s, cx - s, cy + s, 8, 12), w: 3.2, colors: ['#49cfff', '#7fe3ff', '#ffffff'] },
+      { pts: makeZigzag(cx - s * 0.6, cy + s * 0.6, cx + s * 0.6, cy - s * 0.6, 6, 8), w: 2, colors: ['#ffd34d', '#ffe9a8', '#ffffff'] }
+    ] };
+  }
+  function tnEnterGuard() {   // hết Khởi Nghĩa → 8s Hộ Vệ
+    tnGuard = true; tnGuardUntil = elapsedRun + TN_GUARD;
+    burst(player.x + player.width * 0.5, player.y + player.height * 0.6, 12, false, '#ffd34d');
+    tnFx.push({ type: 'ring', x: player.x + player.width / 2, y: groundY - 6, life: 0.5, max: 0.5, rmax: 110 });
+    phatPopup('HỘ VỆ PTT · 8 GIÂY', '#ffe9a8');
+    showToast('🛡️ HỘ VỆ PTT: 2 bản sao bám theo 8 giây, đỡ đòn 1 lần — bấm HÓA VAI (nút / phím E · S) để biến hình!');
+  }
+  function tnClonesLeave(text) {
+    const x = player.x + player.width * 0.5, y = player.y + player.height * 0.5;
+    burst(x - 40, y, 8, false, '#49cfff'); burst(x + 60, y, 8, false, '#ffd34d');
+    phatPopup(text, '#ffe9a8');
+  }
+  // Đỡ đòn khẩn cấp: đúng 1 lần, sau đó cả 2 bản sao rút lui. target = vật cản hoặc hố nước.
+  function tnGuardTakeHit(target, isPit) {
+    if (!tnGuardNow()) return false;
+    tnGuard = false;
+    tnGraceUntil = elapsedRun + TN_ABSORB_GRACE;   // 0,8s bất tử hạ cánh
+    if (isPit) {
+      target.absorbed = true;
+      player.velocityY = -player.jumpPower * 0.95;   // nảy lên khỏi hố nước
+      player.onGround = false; groundPlatform = null;
+      waterGraceUntil = elapsedRun + 1.1;
+      waterPits.forEach(p => { if (p !== target && p.x < player.x + 340 && p.x + p.w > player.x - 10) p.filled = true; });
+      burst(player.x + player.width * 0.5, groundY - 2, 16, false, '#9be4ff');
+    } else {
+      target.ignored = true;
+      tnKnock(target);   // hất văng vật cản
+    }
+    tnFx.push({ type: 'ring', x: player.x + player.width / 2, y: groundY - 6, life: 0.55, max: 0.55, rmax: 130 });
+    screenShake = Math.max(screenShake, 0.12);
+    phatPopup('BẢN SAO ĐỠ ĐÒN!', '#ffd34d');
+    showToast('🛡️ BẢN SAO ĐỠ ĐÒN THAY! Hộ Vệ rút lui, bạn bất tử 0,8 giây.');
+    playTone(260, 0.16, 'triangle', 0.045);
+    tnClonesLeave('HỘ VỆ RÚT LUI');
+    return true;
+  }
+  // Kỹ năng chủ động HÓA VAI (nút #phatBtn / phím E · S) — chỉ trong cửa sổ Hộ Vệ
+  function tnHoaVai() {
+    if (!tnGuardNow()) return false;
+    tnForm = Math.random() < 0.5 ? 'rider' : 'set';   // 50/50, không dùng gameRand
+    tnFormLen = tnFormSeconds(); tnFormUntil = elapsedRun + tnFormLen;
+    tnGuard = false;   // kết thúc Hộ Vệ: bản sao còn lại rút lui, mỗi chu kỳ chỉ Hóa Vai 1 lần
+    tnFormTimer = 0; tnFormPrevGround = player.onGround;
+    const cx = player.x + player.width / 2, cy = player.y + player.height * 0.5;
+    tnFx.push(tnMakeX(cx, cy));
+    tnFx.push({ type: 'flash', x: cx, y: cy, life: 0.28, max: 0.28 });
+    lightningFlash = Math.max(lightningFlash, 0.15);
+    burst(cx, cy, 20, false, '#ffd34d'); burst(cx, cy, 10, false, '#49cfff');
+    screenShake = Math.max(screenShake, 0.14);
+    const isR = tnForm === 'rider';
+    phatPopup(isR ? 'HÓA VAI: TRỌNG RIDING!' : 'HÓA VAI: TRỌNG “SÉT”!', isR ? '#ffd34d' : '#49cfff');
+    showToast(isR ? `🐎 HÓA VAI TRỌNG RIDING ${tnFormLen}s: miễn nhiễm, tự phóng Sét Gầm + xung chấn tiếp đất!` : `⚡ HÓA VAI TRỌNG “SÉT” ${tnFormLen}s: miễn nhiễm, sấm sét liên tục phá vật cản trong 360px!`);
+    playTone(180, 0.2, 'sawtooth', 0.05); playTone(880, 0.14, 'square', 0.03);
+    if (isR) {   // Sét Gầm pha 1: phá vật cản & lấp hố nước trong 360px phía trước
+      const reach = player.x + RIDER_STRIKE_RANGE;
+      obstacles.forEach(o => { if (o === groundPlatform || o.destroyedByLightning || o.x <= player.x - 4 || o.x >= reach) return; riderLightningStrike(o); });
+      waterPits.forEach(pit => { if (!pit.absorbed && !pit.filled && pit.x < reach && pit.x + pit.w > player.x - 4) pit.filled = true; });
+      if (bossMode) window.GameBridge?.boss?.onRiderStrike?.(RIDER_BOSS_DAMAGE);
+      spawnRiderBolts();
+    }
+    return true;
+  }
+  function tnEndForm() {   // hết Hóa Vai → quay lại Trọng Noble + 0,6s bất tử hạ cánh
+    tnForm = null; tnGraceUntil = elapsedRun + TN_FORM_GRACE;
+    const cx = player.x + player.width / 2, cy = player.y + player.height * 0.5;
+    tnFx.push({ type: 'flash', x: cx, y: cy, life: 0.22, max: 0.22 });
+    tnFx.push({ type: 'ring', x: cx, y: groundY - 6, life: 0.45, max: 0.45, rmax: 100 });
+    burst(cx, cy, 12, false, '#ffd34d');
+    phatPopup('HẠ CÁNH AN TOÀN', '#ffe9a8');
+  }
+  function tnRiderShock() {   // xung chấn tiếp đất của Trọng Riding (không thưởng Coin)
+    spawnRiderWave();
+    const reach = player.x + RIDER_SHOCK_RANGE;
+    if (bossMode) window.GameBridge?.boss?.onRiderShockwave?.({ ahead: player.x + player.width * 0.5, reach, range: RIDER_SHOCK_RANGE });
+    else obstacles.forEach(o => { if (o === groundPlatform || o.destroyedByLightning || o.x <= player.x + player.width * 0.5 || o.x >= reach) return; riderLightningStrike(o); });
+    burst(player.x + player.width * 0.5, groundY, 12, true, '#ffe66b');
+    playTone(420, 0.1, 'triangle', 0.03);
+  }
+  function tnFillPits(from, to) {
+    waterPits.forEach(pit => {
+      if (!pit.filled && pit.x < to && pit.x + pit.w > from) {
+        pit.filled = true;
+        if (pit.x < width) burst(pit.x + pit.w / 2, groundY - 4, 6, false, '#70e8ff');
+      }
+    });
+  }
+  function tnTickForm(dt) {
+    const landed = player.onGround && !tnFormPrevGround;
+    tnFormPrevGround = player.onGround;
+    // vật cản chạm thân → đánh tan ngay (miễn nhiễm)
+    obstacles.forEach(o => {
+      if (o === groundPlatform || o.destroyedByLightning || o.knockedByRider) return;
+      if (o.x < player.x + player.width + 20 && o.x + o.w > player.x - 10) riderLightningStrike(o);
+    });
+    tnFormTimer -= dt;
+    if (tnForm === 'rider') {
+      if (landed) tnRiderShock();   // xung chấn tiếp đất phá vật cản trong 250px
+      if (tnFormTimer <= 0) { tnFormTimer = 0.45; riderAutoStrike(); }   // tự phóng Sét Gầm
+      tnFillPits(player.x - 40, player.x + player.width + 130);
+    } else {
+      if (tnFormTimer <= 0) {   // sấm sét liên tục trong tầm 360px
+        tnFormTimer = 0.3;
+        if (bossMode) riderAutoStrike();
+        else {
+          const reach = player.x + RIDER_STRIKE_RANGE;
+          obstacles.forEach(o => { if (o === groundPlatform || o.destroyedByLightning || o.x <= player.x - 4 || o.x >= reach) return; riderLightningStrike(o); });
+          const tx = player.x + vfxRandom(80, RIDER_STRIKE_RANGE);
+          riderVfx.push({ kind: 'bolt', pts: makeZigzag(tx + vfxRandom(-20, 20), 0, tx, groundY, 10, 14), life: 0.22, max: 0.22, width: 3 });
+        }
+      }
+      tnFillPits(player.x - 40, player.x + RIDER_STRIKE_RANGE);
+    }
+  }
+  function tnFireFinale(front) {   // Tam Long Hợp Kích: lưỡi sóng kiếm khí hình cung lao 450px
+    tnFinaleFired = true;
+    tnWave = { x0: front, x: front, t: 0, dur: 0.5, y: groundY - 110 };
+    lightningFlash = Math.max(lightningFlash, 0.3);
+    screenShake = Math.max(screenShake, 0.22);
+    phatPopup('TAM LONG HỢP KÍCH!', '#ff3b4a');
+    playTone(150, 0.3, 'sawtooth', 0.06); playTone(520, 0.2, 'triangle', 0.04);
+    if (bossMode) window.GameBridge?.boss?.onRiderShockwave?.({ ahead: front, reach: front + TN_FINALE_RANGE, range: TN_FINALE_RANGE });
+  }
+  function tnStepWave(dt) {
+    if (!tnWave) return;
+    const w = tnWave; w.t += dt;
+    const k = Math.min(1, w.t / w.dur);
+    w.x = w.x0 + TN_FINALE_RANGE * (1 - (1 - k) * (1 - k));
+    obstacles.forEach(o => {
+      if (o.knockedByRider || o === groundPlatform) return;
+      if (o.x < w.x + 30 && o.x + o.w > w.x0 - 10) tnKnock(o);
+    });
+    tnFillPits(w.x0 - 20, w.x + 30);
+    if (w.t >= w.dur + 0.18) tnWave = null;
   }
   function updateTrongNoble(dt, skillActive) {
     tnFx.forEach(f => { f.life -= dt; });
     tnFx = tnFx.filter(f => f.life > 0);
-    if (!trongNobleOn() || state !== 'running') { tnPedestals = []; tnWasActive = false; return; }
-
-    // Hết Khởi Nghĩa → 0,6s bất tử hạ cánh an toàn (như Triều Prime)
-    if (tnWasActive && !skillActive) {
-      tnGraceUntil = elapsedRun + TN_GRACE;
-      burst(player.x + player.width * 0.5, player.y + player.height * 0.6, 12, false, '#ffd34d');
-      phatPopup('HẠ CÁNH AN TOÀN', '#ffe9a8');
+    if (tnBanner) { tnBanner.life -= dt; if (tnBanner.life <= 0) tnBanner = null; }
+    if (tnSummon) { tnSummon.life -= dt; if (tnSummon.life <= 0) tnSummon = null; }
+    if (riderVfx.length && !isRider()) { riderVfx.forEach(f => { f.life -= dt; }); riderVfx = riderVfx.filter(f => f.life > 0); }   // riderVfx chỉ tự tàn khi chơi Trọng Riding
+    if (!trongNobleOn() || state !== 'running') {
+      tnPedestals = []; tnWasActive = false; tnGuard = false; tnForm = null; tnWave = null; tnBanner = null; tnSummon = null;
+      return;
     }
+
+    // Hết Khởi Nghĩa → cửa sổ Hộ Vệ 8 giây
+    if (tnWasActive && !skillActive) tnEnterGuard();
     tnWasActive = skillActive;
 
-    // Mốc sinh Bệ Cờ: mỗi 1.000m (Lv2 850m) · trận Boss: tự rơi mỗi 24s (đồng hồ chỉ chạy khi không Khởi Nghĩa)
+    // Mốc sinh Bệ Cờ: mỗi 1.000m (Lv2 850m) + 100m × số lần đã chạm · trận Boss: tự rơi mỗi 24s (đồng hồ chỉ chạy khi không Khởi Nghĩa)
     if (!skillActive) {
       if (bossMode) {
         tnBossTimer -= dt;
@@ -11115,7 +11306,7 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
       }
     }
 
-    // Di chuyển & chạm Bệ Cờ
+    // Di chuyển & chạm Bệ Cờ (chạm khi đang Hộ Vệ / Hóa Vai → kích hoạt lại Khởi Nghĩa)
     tnPedestals.forEach(p => {
       p.x -= speed * dt;
       if (p.falling) {
@@ -11127,24 +11318,29 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
     tnPedestals = tnPedestals.filter(p => {
       if (p.x + p.w < -30) return false;
       const hit = player.x < p.x + p.w + 12 && player.x + player.width > p.x - 12 && player.y < p.y + p.h + 14 && player.y + player.height > p.y - 90;
-      if (hit && !skillActive) { tnActivate(p); return false; }
+      if (hit && !skillActive) { tnActivate(p); skillActive = true; return false; }
       return true;
     });
 
-    if (!skillActive) return;
+    tnStepWave(dt);
 
-    // KHỞI NGHĨA: Trọng Riding húc văng mọi vật cản phía trước & lấp đầy hố nước / sông
-    const rg = tnRiderGeom(), front = rg.x + rg.w;
-    obstacles.forEach(o => {
-      if (o.knockedByRider || o === groundPlatform) return;
-      if (o.x < front + 26 && o.x + o.w > player.x - 8) tnKnock(o);
-    });
-    waterPits.forEach(pit => {
-      if (!pit.filled && pit.x + pit.w > player.x - 40) {
-        pit.filled = true;
-        if (pit.x < width) burst(pit.x + pit.w / 2, groundY - 4, 6, false, '#70e8ff');
-      }
-    });
+    if (skillActive) {
+      // KHỞI NGHĨA: Trọng Riding húc văng mọi vật cản phía trước & lấp đầy hố nước / sông
+      tnCarpetPhase = (tnCarpetPhase + speed * dt) % 22;
+      const rg = tnRiderGeom(), front = rg.x + rg.w;
+      obstacles.forEach(o => {
+        if (o.knockedByRider || o === groundPlatform) return;
+        if (o.x < front + 26 && o.x + o.w > player.x - 8) tnKnock(o);
+      });
+      tnFillPits(player.x - 40, Infinity);
+      // 1,2s cuối: dồn sáng vào cờ, sóng kiếm khí phóng ra ở 0,75s cuối
+      if (!tnFinaleFired && skillActiveUntil - elapsedRun <= TN_FINALE - 0.45) tnFireFinale(front);
+      return;
+    }
+
+    if (tnFormNow()) { tnTickForm(dt); return; }
+    if (tnForm !== null) tnEndForm();   // Hóa Vai hết giờ
+    if (tnGuard && elapsedRun >= tnGuardUntil) { tnGuard = false; tnClonesLeave('HỘ VỆ RÚT LUI'); }   // hết 8s: hai bản sao biến mất
   }
 
   // ---------- VFX Trọng Noble ----------
@@ -11170,28 +11366,129 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
       ctx.restore();
     });
   }
-  function drawTnBack() {
-    const rg = tnRiderGeom();
+  // Toạ độ chung của đội hình 3 người (Sét bọc hậu · Noble giữa cầm cờ · Riding tiên phong)
+  function tnTeamGeom() {
+    const rg = tnRiderGeom(), g = tnNobleGeom();
     const ts = trongSprite;
     const tw = ts.naturalWidth && ts.naturalHeight ? player.height * (ts.naturalWidth / ts.naturalHeight) : player.width;
     const backX = player.x + TN_REAR_DX;
-    const left = backX, right = rg.x + rg.w;
+    const fw = player.height * 0.66, fh = fw * 0.6, topY = g.tipY - player.height * 0.62;
+    return {
+      rg, g, tw, backX, left: backX, right: rg.x + rg.w,
+      setX: backX + tw * 0.62, setY: player.y + player.height * 0.42,
+      flagX: g.tipX + 1 + fw * 0.5, flagY: topY + fh * 0.5,
+      noseX: rg.x + rg.w * 0.97, noseY: player.y + player.height * 0.42
+    };
+  }
+  function tnDrawSet(alpha) {   // Trọng "Sét" bọc hậu
+    const ts = trongSprite;
+    if (!(ts.complete && ts.naturalWidth > 0)) return;
+    const tw = player.height * (ts.naturalWidth / ts.naturalHeight), backX = player.x + TN_REAR_DX;
+    const feetGap = clamp((groundY - (player.y + player.height)) / 120, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = `rgba(48, 82, 45, ${0.15 - feetGap * 0.08})`;
+    ctx.beginPath(); ctx.ellipse(backX + tw * 0.48, groundY + 2, tw * (0.39 - feetGap * 0.12), 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(ts, backX, player.y + (player.onGround ? Math.abs(Math.sin(player.runPhase + 1.6)) * 2 : 0), tw, player.height);
+    ctx.restore();
+  }
+  function tnDrawRider(alpha) {   // Trọng Riding dẫn đầu (+55px)
+    const rg = tnRiderGeom(), img = riderHorseImg;
+    if (!(img.complete && img.naturalWidth > 0)) return;
+    const feetGap = clamp((groundY - (player.y + player.height)) / 120, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = `rgba(48, 82, 45, ${0.15 - feetGap * 0.08})`;
+    ctx.beginPath(); ctx.ellipse(rg.x + rg.w * 0.48, groundY + 2, rg.w * (0.39 - feetGap * 0.12), 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(img, rg.x, player.y + (player.onGround ? Math.abs(Math.sin(player.runPhase)) * 2 : 0), rg.w, player.height);
+    ctx.restore();
+  }
+  // Thảm Đỏ Hoàng Gia: đỏ thẫm viền chỉ vàng, chạy dọc mặt đường dưới chân cả đội hình
+  function tnDrawCarpet(T) {
+    const l = T.left + 6, r = T.right + 4, y0 = groundY - 1, y1 = groundY + 11;
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.fillStyle = '#6e0f1b'; ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(l + 8, y0); ctx.lineTo(r - 4, y0); ctx.lineTo(r + 10, y1); ctx.lineTo(l - 6, y1); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255, 211, 77, .75)'; ctx.lineWidth = 1;   // chỉ vàng chạy giữa thảm
+    ctx.beginPath(); ctx.moveTo(l - 2, groundY + 5); ctx.lineTo(r + 4, groundY + 5); ctx.stroke();
+    ctx.fillStyle = '#ffd34d';   // hoa văn thoi vàng trôi ngược theo mặt đường
+    for (let x = r - tnCarpetPhase; x > l + 4; x -= 22) {
+      ctx.beginPath(); ctx.moveTo(x, groundY + 2.5); ctx.lineTo(x + 3, groundY + 5); ctx.lineTo(x, groundY + 7.5); ctx.lineTo(x - 3, groundY + 5); ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 1.2; ctx.lineCap = 'round';   // tua rua đuôi thảm
+    for (let k = 0; k < 4; k++) {
+      const yy = y0 + 1.5 + k * 3, xe = l + 8 - k * 3.5;
+      ctx.beginPath(); ctx.moveTo(xe, yy); ctx.lineTo(xe - 7, yy + 1 + Math.sin(worldTime * 8 + k) * 1.2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawTnBack() {
+    const T = tnTeamGeom();
+    tnDrawCarpet(T);   // thảm đỏ dưới chân
     ctx.save();
     const pulse = Math.sin(worldTime * 14) * 0.2;
     ctx.fillStyle = `rgba(255, 196, 64, ${0.10 + pulse * 0.2})`;
     ctx.strokeStyle = `rgba(226, 48, 56, ${0.55 + pulse})`;
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.ellipse((left + right) / 2, player.y + player.height / 2, (right - left) / 2 + 14, player.height * 0.68, 0, 0, Math.PI * 2);
+    ctx.ellipse((T.left + T.right) / 2, player.y + player.height / 2, (T.right - T.left) / 2 + 14, player.height * 0.68, 0, 0, Math.PI * 2);
     ctx.fill(); gStroke('#ffd34d', 12);   // hào quang miễn nhiễm (đỏ viền vàng)
     ctx.restore();
-    if (ts.complete && ts.naturalWidth > 0) {   // Trọng "Sét" bọc hậu
-      const feetGap = clamp((groundY - (player.y + player.height)) / 120, 0, 1);
-      ctx.fillStyle = `rgba(48, 82, 45, ${0.15 - feetGap * 0.08})`;
-      ctx.beginPath(); ctx.ellipse(backX + tw * 0.48, groundY + 2, tw * (0.39 - feetGap * 0.12), 4, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(ts, backX, player.y + (player.onGround ? Math.abs(Math.sin(player.runPhase + 1.6)) * 2 : 0), tw, player.height);
+    tnDrawSet(1);   // Trọng "Sét" bọc hậu
+  }
+  // ----- Cửa sổ Hộ Vệ 8s -----
+  function tnGuardAlpha() {   // 2s cuối: nhấp nháy cảnh báo rút lui
+    const left = tnGuardUntil - elapsedRun;
+    return left <= TN_GUARD_WARN && Math.floor(worldTime * 10) % 2 === 0 ? 0.3 : 1;
+  }
+  function drawTnGuardBack() {
+    const left = Math.max(0, tnGuardUntil - elapsedRun), frac = left / TN_GUARD;
+    const warn = left <= TN_GUARD_WARN, flick = warn && Math.floor(worldTime * 10) % 2 === 0;
+    const c = flick ? '#ff3b4a' : '#ffd34d';
+    const cx = player.x + player.width * 0.5, cy = groundY + 3;
+    const rx = 34 + 74 * frac, ry = rx * 0.24;   // vòng ma pháp thu nhỏ dần theo 8s
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.globalAlpha = warn ? 0.28 : 0.1; ctx.fillStyle = c;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = warn ? 0.9 : 0.5; ctx.strokeStyle = c; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); gStroke(c, 10);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx * 0.68, ry * 0.68, 0, 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < 8; i++) {   // ký tự ma pháp xoay quanh vòng
+      const a = worldTime * 1.3 + i * Math.PI / 4;
+      const x1 = cx + Math.cos(a) * rx * 0.86, y1 = cy + Math.sin(a) * ry * 0.86;
+      const x2 = cx + Math.cos(a) * rx * 0.7, y2 = cy + Math.sin(a) * ry * 0.7;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     }
+    ctx.beginPath(); ctx.moveTo(cx - rx * 0.5, cy); ctx.lineTo(cx + rx * 0.5, cy); ctx.moveTo(cx, cy - ry * 0.5); ctx.lineTo(cx, cy + ry * 0.5); ctx.stroke();
+    ctx.restore();
+    tnDrawSet(tnGuardAlpha());
+  }
+  function drawTnGuardFront() { tnDrawRider(tnGuardAlpha()); }
+  // ----- Hóa Vai: Trọng Noble ẩn, hiện Trọng Riding / Trọng "Sét" -----
+  function drawTnFormBody() {
+    const isR = tnForm === 'rider';
+    const img = isR ? riderHorseImg : trongSprite;
+    const left = Math.max(0, tnFormUntil - elapsedRun);
+    const col = isR ? '#ffd34d' : '#49cfff';
+    const hw = img.naturalWidth > 0 ? player.height * (img.naturalWidth / img.naturalHeight) : player.width;
+    ctx.save();
+    ctx.globalAlpha = 0.14 + Math.sin(worldTime * 14) * 0.05; ctx.fillStyle = col;   // hào quang miễn nhiễm
+    ctx.beginPath(); ctx.ellipse(player.x + player.width * 0.5, player.y + player.height * 0.5, hw * 0.55, player.height * 0.62, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 0.7; ctx.strokeStyle = col; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(player.x + player.width * 0.5, player.y + player.height * 0.5, hw * 0.55, player.height * 0.62, 0, 0, Math.PI * 2); gStroke(col, 12);
+    if (img.complete && img.naturalWidth > 0) {
+      const bob = player.onGround ? Math.abs(Math.sin(player.runPhase + (isR ? 0 : 1.6))) * 2 : 0;
+      ctx.globalAlpha = left <= 0.8 && Math.floor(worldTime * 12) % 2 === 0 ? 0.45 : 1;   // sắp hết giờ → nhấp nháy
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(img, player.x + player.width * 0.5 - hw / 2, player.y + bob, hw, player.height);
+    }
+    ctx.restore();
   }
   function drawTrongNobleBody() {
     const g = tnNobleGeom();
@@ -11223,28 +11520,145 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
     ctx.restore();
   }
   function drawTnFront() {
-    const rg = tnRiderGeom();
-    const img = riderHorseImg;
-    if (img.complete && img.naturalWidth > 0) {   // Trọng Riding dẫn đầu (+55px)
-      const feetGap = clamp((groundY - (player.y + player.height)) / 120, 0, 1);
-      ctx.fillStyle = `rgba(48, 82, 45, ${0.15 - feetGap * 0.08})`;
-      ctx.beginPath(); ctx.ellipse(rg.x + rg.w * 0.48, groundY + 2, rg.w * (0.39 - feetGap * 0.12), 4, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(img, rg.x, player.y + (player.onGround ? Math.abs(Math.sin(player.runPhase)) * 2 : 0), rg.w, player.height);
+    tnDrawRider(1);   // Trọng Riding dẫn đầu (+55px)
+    const T = tnTeamGeom(), g = T.g;
+    const left = Math.max(0, skillActiveUntil - elapsedRun);
+    const pulse = 0.75 + 0.25 * Math.sin(worldTime * 18);
+    // Cung Xung Kích Tiên Phong: các vòng cung đỏ–vàng lan ra trước mũi ngựa
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      const ph = (worldTime * 2.6 + i / 3) % 1, R = 34 + ph * 58;
+      const c = i % 2 === 0 ? '#ff3b4a' : '#ffd34d';
+      ctx.globalAlpha = (1 - ph) * 0.95; ctx.strokeStyle = c; ctx.lineWidth = 3.2 - ph * 1.6;
+      ctx.beginPath(); ctx.arc(T.noseX - 44, T.noseY + 4, R, -0.95, 0.95); gStroke(c, 14);
     }
-    const g = tnNobleGeom();
+    ctx.restore();
+    // Sợi dây liên kết năng lượng: Trọng "Sét" → ngọn cờ PTT → mũi ngựa Trọng Riding
+    drawBoltPath(makeZigzag(T.setX, T.setY, T.flagX, T.flagY, 9, 11), pulse, 2.6, ['#49cfff', '#7fe3ff', '#ffffff']);
+    drawBoltPath(makeZigzag(T.flagX, T.flagY, T.noseX, T.noseY, 9, 11), pulse, 2.6, ['#ffb300', '#ffd34d', '#fff8c4']);
+    ctx.save();
+    ctx.fillStyle = '#fff3b0'; ctx.lineWidth = 1.5;
+    [[T.setX, T.setY, '#49cfff'], [T.flagX, T.flagY, '#ffd34d'], [T.noseX, T.noseY, '#ff3b4a']].forEach(([x, y, c]) => {
+      ctx.strokeStyle = c;
+      ctx.beginPath(); ctx.arc(x, y, 4 + Math.sin(worldTime * 14) * 1.2, 0, Math.PI * 2); gFill(c, 12);
+    });
+    ctx.restore();
+    // Tam Long Hợp Kích — 1,2s cuối: cả 3 dồn sáng vào lá cờ
+    if (!tnFinaleFired && left <= TN_FINALE) {
+      const k = clamp((TN_FINALE - left) / 0.45, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = 0.35 + 0.5 * k; ctx.fillStyle = '#fff3b0'; ctx.strokeStyle = '#ff3b4a'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(T.flagX, T.flagY, 8 + 26 * k, 0, Math.PI * 2); gFill('#ffd34d', 18);
+      ctx.globalAlpha = 0.9; ctx.lineWidth = 2;
+      [[T.setX, T.setY, '#49cfff'], [T.noseX, T.noseY, '#ffd34d']].forEach(([x, y, c]) => {   // tia sáng hút về cờ
+        const ox = x + (T.flagX - x) * k, oy = y + (T.flagY - y) * k;
+        ctx.strokeStyle = c; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ox, oy); gStroke(c, 10);
+        ctx.fillStyle = c; ctx.beginPath(); ctx.arc(ox, oy, 5, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+    }
     drawTnFlag(g.tipX, g.tipY);   // cờ PTT trên đỉnh cán tre của Trọng Noble
   }
   function drawTrongNobleFx() {
-    if (!tnFx.length) return;
+    if (!(tnFx.length || tnWave || tnBanner || tnSummon)) return;
     ctx.save();
     tnFx.forEach(f => {
-      if (f.type !== 'ring') return;
-      const k = 1 - f.life / f.max;
-      ctx.globalAlpha = clamp(f.life / f.max, 0, 1) * 0.8;
-      ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 4 * (1 - k) + 1;
-      ctx.beginPath(); ctx.ellipse(f.x, f.y, f.rmax * k, f.rmax * k * 0.28, 0, 0, Math.PI * 2); ctx.stroke();
+      const k = 1 - f.life / f.max, a = clamp(f.life / f.max, 0, 1);
+      ctx.save();
+      if (f.type === 'ring') {
+        ctx.globalAlpha = a * 0.8; ctx.strokeStyle = f.color || '#ffd34d'; ctx.lineWidth = 4 * (1 - k) + 1;
+        ctx.beginPath(); ctx.ellipse(f.x, f.y, f.rmax * k, f.rmax * k * 0.28, 0, 0, Math.PI * 2); ctx.stroke();
+      } else if (f.type === 'flash') {   // chớp sáng nhẹ khi hoán đổi hình dạng
+        ctx.globalAlpha = a * 0.55; ctx.fillStyle = '#fff3c4';
+        ctx.beginPath(); ctx.arc(f.x, f.y, 24 + 60 * k, 0, Math.PI * 2); ctx.fill();
+      } else if (f.type === 'x') {   // tia sét chữ X đỏ–vàng–xanh
+        f.bolts.forEach(b => drawBoltPath(b.pts, a, b.w, b.colors));
+      }
+      ctx.restore();
     });
+    // Hiệu Lệnh Khởi Nghĩa: 2 cột sáng triệu hồi + vòng xoáy dưới chân (vàng kim: Riding · xanh điện: Sét)
+    if (tnSummon) {
+      const t = clamp(1 - tnSummon.life / tnSummon.max, 0, 1);
+      const rg = tnRiderGeom();
+      const a = t < 0.55 ? 1 : clamp((1 - t) / 0.45, 0, 1);
+      const hgt = groundY * Math.min(1, t / 0.2);
+      [[rg.x + rg.w * 0.5, '#ffd34d'], [player.x + TN_REAR_DX + player.width * 0.5, '#49cfff']].forEach(([x, c]) => {
+        ctx.save();
+        ctx.fillStyle = c;
+        ctx.globalAlpha = a * 0.16; ctx.fillRect(x - 20, 0, 40, hgt);
+        ctx.globalAlpha = a * 0.34; ctx.fillRect(x - 11, 0, 22, hgt);
+        ctx.globalAlpha = a * 0.9; ctx.fillStyle = '#ffffff'; ctx.fillRect(x - 3, 0, 6, hgt);
+        ctx.globalAlpha = a; ctx.strokeStyle = c; ctx.lineWidth = 2.4; ctx.setLineDash([9, 7]); ctx.lineDashOffset = -t * 160;
+        ctx.beginPath(); ctx.ellipse(x, groundY + 2, 46 * (0.6 + 0.4 * t), 13, 0, 0, Math.PI * 2); gStroke(c, 10);
+        ctx.lineDashOffset = t * 160;
+        ctx.beginPath(); ctx.ellipse(x, groundY + 2, 28 * (0.6 + 0.4 * t), 8, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      });
+    }
+    // Tam Long Hợp Kích: lưỡi sóng kiếm khí hình cung đỏ viền vàng
+    if (tnWave) {
+      const w = tnWave;
+      const fade = w.t > w.dur ? clamp(1 - (w.t - w.dur) / 0.18, 0, 1) : 1;
+      for (let i = 2; i >= 0; i--) {
+        const x = w.x - i * 26, h = 104 - i * 10, len = 96 - i * 14;
+        ctx.save();
+        ctx.globalAlpha = fade * (1 - i * 0.25);
+        ctx.fillStyle = i === 0 ? '#e0182c' : '#b3081a'; ctx.strokeStyle = i === 0 ? '#ffd34d' : '#ff9d2e'; ctx.lineWidth = i === 0 ? 3 : 2;
+        ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(x, w.y - h); ctx.quadraticCurveTo(x + len, w.y, x, w.y + h); ctx.quadraticCurveTo(x + len * 0.42, w.y, x, w.y - h); ctx.closePath();
+        gFillStroke('#ffd34d', i === 0 ? 18 : 8);
+        ctx.restore();
+      }
+      ctx.save();
+      ctx.globalAlpha = fade * 0.8; ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+      for (let n = 0; n < 5; n++) {   // vệt gió phía sau
+        const yy = w.y + (n - 2) * 34, len = 60 + n % 3 * 24;
+        ctx.beginPath(); ctx.moveTo(w.x - 70, yy); ctx.lineTo(w.x - 70 - len, yy); ctx.stroke();
+      }
+      ctx.restore();
+    }
+    // Banner thư pháp "KHỞI NGHĨA PTT" (đỏ huyết viền vàng kim) + sóng xung kích
+    if (tnBanner) {
+      const t = clamp(1 - tnBanner.life / tnBanner.max, 0, 1);
+      const hash = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+      const ty = height * 0.24;
+      [0, 0.14].forEach((delay, i) => {
+        const k = clamp((t - delay) / 0.5, 0, 1);
+        if (k <= 0 || k >= 1) return;
+        const e = 1 - Math.pow(1 - k, 3), c = i === 0 ? '#ffd34d' : '#ff3b4a';
+        ctx.save();
+        ctx.globalAlpha = (1 - k) * 0.85; ctx.lineWidth = (i === 0 ? 8 : 4) * (1 - k * 0.6); ctx.strokeStyle = c;
+        ctx.beginPath(); ctx.ellipse(width / 2, ty, width * 0.55 * e, height * 0.16 * e + 6, 0, 0, Math.PI * 2); gStroke(c, 14);
+        ctx.restore();
+      });
+      const pt = Math.min(1, t / 0.26);
+      const scale = 1 + 0.4 * (1 - pt) * (1 - pt) + 0.05 * Math.sin(pt * Math.PI);
+      const alpha = clamp(Math.min(t / 0.08, (1 - t) / 0.25), 0, 1);
+      const text = 'KHỞI NGHĨA PTT', fam = '"Noto Serif", "Yu Mincho", "Times New Roman", serif';
+      let fs = clamp(width * 0.085, 30, 72);
+      ctx.save();
+      ctx.font = `900 italic ${fs}px ${fam}`;
+      const tw0 = ctx.measureText(text).width;
+      if (tw0 > width * 0.88) { fs *= (width * 0.88) / tw0; ctx.font = `900 italic ${fs}px ${fam}`; }
+      const halfW = ctx.measureText(text).width / 2;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.globalAlpha = alpha;
+      ctx.translate(width / 2, ty); ctx.scale(scale, scale);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (let n = 0; n < 8; n++) {   // vệt mực đỏ–vàng bắn ngang sau chữ
+        const dir = n % 2 === 0 ? 1 : -1, yy = (hash(n + 1) - 0.5) * fs * 1.3;
+        const len = (halfW * 0.5 + hash(n + 20) * halfW * 0.7) * Math.min(1, t / 0.35 + 0.15);
+        const x0 = dir * halfW * (0.25 + hash(n + 40) * 0.35);
+        ctx.strokeStyle = n % 3 === 0 ? '#7a0a14' : '#ffd34d'; ctx.lineWidth = n % 3 === 0 ? 5 : 2;
+        ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x0 + dir * len, yy + (hash(n + 60) - 0.5) * 10); ctx.stroke();
+      }
+      ctx.lineWidth = Math.max(5, fs * 0.14); ctx.strokeStyle = '#ffd34d';
+      gStrokeText('#ff3b4a', 16, text, 0, 0);   // viền vàng kim + vầng đỏ
+      ctx.fillStyle = '#c1121f'; ctx.fillText(text, 0, 0);   // chữ đỏ huyết
+      ctx.lineWidth = 1.4; ctx.strokeStyle = '#5a0710'; ctx.strokeText(text, 0, 0);
+      ctx.restore();
+    }
     ctx.restore();
   }
 
@@ -12045,7 +12459,7 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
       event.stopPropagation();
       if (type === 'pointerdown') {
         event.preventDefault();
-        if (tpRun) tpPress(); else if (selectedCharacter === 'onghai') activateOnghaiDuy(); else if (selectedCharacter === 'buibang') bbToggle(); else if (selectedCharacter === 'quang') activateQuangSkill(); else if (selectedCharacter === 'duongtao') activateDuongTaoPunch(); else if (toduyBuddhaOn()) tdCastSlash(); else phatActivate(false);
+        if (tpRun) tpPress(); else if (selectedCharacter === 'onghai') activateOnghaiDuy(); else if (selectedCharacter === 'buibang') bbToggle(); else if (selectedCharacter === 'quang') activateQuangSkill(); else if (selectedCharacter === 'duongtao') activateDuongTaoPunch(); else if (toduyBuddhaOn()) tdCastSlash(); else if (trongNobleOn()) tnHoaVai(); else phatActivate(false);
       }
     }, { passive: false });
   });
@@ -12069,6 +12483,14 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
         const remaining = Math.max(0, skillActiveUntil - elapsedRun);
         active = true; pct = remaining / Math.max(0.1, skillDuration('trong')) * 100;
         label = `KHỞI NGHĨA PTT · ${remaining.toFixed(1)}s`;
+      } else if (tnFormNow()) {   // V28.1: đang Hóa Vai
+        const remaining = Math.max(0, tnFormUntil - elapsedRun);
+        active = true; pct = remaining / Math.max(0.1, tnFormLen) * 100;
+        label = `HÓA VAI: ${tnForm === 'rider' ? 'TRỌNG RIDING' : 'TRỌNG “SÉT”'} · ${remaining.toFixed(1)}s`;
+      } else if (tnGuardNow()) {   // V28.1: cửa sổ Hộ Vệ 8s
+        const remaining = Math.max(0, tnGuardUntil - elapsedRun);
+        active = true; pct = remaining / TN_GUARD * 100;
+        label = `HỘ VỆ PTT · ${remaining.toFixed(1)}s`;
       } else if (tnPedestals.length || tnPending) {
         pct = 100; label = 'BỆ CỜ PTT · CHẠM VÀO!';
       } else if (bossMode) {
@@ -12177,12 +12599,13 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
     const bbOver = bbSel && state === 'running' && bbOverloaded();
     const tpSel = tpRun && state === 'running';   // V26.7
     const tpCd = tpSel && !tpCopy ? Math.max(0, tpReadyAt - elapsedRun) : 0;
-    const showPhatBtn = tpSel || (bbSel && state === 'running') || phatReady() || (selectedCharacter === 'quang' && state === 'running' && !quangActiveNow() && elapsedRun >= nextSkillAt) || (dtSel && state === 'running') || (tdSel && state === 'running') || (ohSel && state === 'running');
+    const tnSel = state === 'running' && tnGuardNow();   // V28.1: nút HÓA VAI chỉ hiện trong cửa sổ Hộ Vệ 8s
+    const showPhatBtn = tpSel || tnSel || (bbSel && state === 'running') || phatReady() || (selectedCharacter === 'quang' && state === 'running' && !quangActiveNow() && elapsedRun >= nextSkillAt) || (dtSel && state === 'running') || (tdSel && state === 'running') || (ohSel && state === 'running');
     if (showPhatBtn !== skillCache.phatBtn) { skillCache.phatBtn = showPhatBtn; phatBtn.hidden = !showPhatBtn; }
     if (selectedCharacter === 'messi' && !tpRun) { skillCache.phatBtn = false; phatBtn.hidden = true; }   // [MESSI] không có kỹ năng chủ động
-    const buttonText = tpSel ? (tpCopy ? 'ĐANG THỰC HÀNH' : tpCd > 0 ? `THỰC HÀNH · ${Math.ceil(tpCd)}s` : 'THỰC HÀNH') : ohSel ? (onghaiDuyForm ? 'VỀ ÔNG HAI' : ohFly ? 'ĐANG BAY' : ohCd > 0 ? `GỌI DUY · ${Math.ceil(ohCd)}s` : 'GỌI DUY') : bbSel ? (bbDriving ? (bbPin <= 15 ? 'PIN YẾU · XUỐNG XE' : 'XUỐNG XE') : (bbOver ? `SẠC ${Math.ceil(Math.max(0, bbOverloadUntil - elapsedRun))}s` : 'LÁI XE')) : tdSel ? (tdCd > 0 ? `TRẢM KHÔNG · ${Math.ceil(tdCd)}s` : 'TRẢM KHÔNG') : dtSel ? (dtLocked ? 'ĐANG BỐC ĐẦU' : (dtCd > 0 ? `ĐẤM · ${Math.ceil(dtCd)}s` : 'ĐẤM 😏')) : (selectedCharacter === 'quang' ? 'GOD RIDER' : 'KÍCH HOẠT NỘ');
-    const buttonIcon = tpSel ? '🎲' : ohSel ? (onghaiDuyForm ? '🚬' : ohFly ? '🚬' : '👦') : bbSel ? (bbDriving ? (bbPin <= 15 ? '⚠️' : '🛑') : (bbOver ? '🔌' : '🚗')) : tdSel ? '⚔️' : dtSel ? '👊' : (selectedCharacter === 'quang' ? '🏍️' : '⚡');
-    const btnDim = tpSel ? (!!tpCopy || tpCd > 0) : ohSel ? (ohFly || (!onghaiDuyForm && ohCd > 0)) : bbSel ? (!bbDriving && (bbOver || bbPin <= 0)) : tdSel ? tdCd > 0 : (dtSel && (dtLocked || dtCd > 0));
+    const buttonText = tnSel ? 'HÓA VAI' : tpSel ? (tpCopy ? 'ĐANG THỰC HÀNH' : tpCd > 0 ? `THỰC HÀNH · ${Math.ceil(tpCd)}s` : 'THỰC HÀNH') : ohSel ? (onghaiDuyForm ? 'VỀ ÔNG HAI' : ohFly ? 'ĐANG BAY' : ohCd > 0 ? `GỌI DUY · ${Math.ceil(ohCd)}s` : 'GỌI DUY') : bbSel ? (bbDriving ? (bbPin <= 15 ? 'PIN YẾU · XUỐNG XE' : 'XUỐNG XE') : (bbOver ? `SẠC ${Math.ceil(Math.max(0, bbOverloadUntil - elapsedRun))}s` : 'LÁI XE')) : tdSel ? (tdCd > 0 ? `TRẢM KHÔNG · ${Math.ceil(tdCd)}s` : 'TRẢM KHÔNG') : dtSel ? (dtLocked ? 'ĐANG BỐC ĐẦU' : (dtCd > 0 ? `ĐẤM · ${Math.ceil(dtCd)}s` : 'ĐẤM 😏')) : (selectedCharacter === 'quang' ? 'GOD RIDER' : 'KÍCH HOẠT NỘ');
+    const buttonIcon = tnSel ? '⚔️' : tpSel ? '🎲' : ohSel ? (onghaiDuyForm ? '🚬' : ohFly ? '🚬' : '👦') : bbSel ? (bbDriving ? (bbPin <= 15 ? '⚠️' : '🛑') : (bbOver ? '🔌' : '🚗')) : tdSel ? '⚔️' : dtSel ? '👊' : (selectedCharacter === 'quang' ? '🏍️' : '⚡');
+    const btnDim = tnSel ? false : tpSel ? (!!tpCopy || tpCd > 0) : ohSel ? (ohFly || (!onghaiDuyForm && ohCd > 0)) : bbSel ? (!bbDriving && (bbOver || bbPin <= 0)) : tdSel ? tdCd > 0 : (dtSel && (dtLocked || dtCd > 0));
     if (btnDim !== skillCache.btnDim) { skillCache.btnDim = btnDim; phatBtn.style.opacity = btnDim ? '0.55' : ''; }
     if (skillCache.buttonText !== buttonText) { skillCache.buttonText = buttonText; phatBtn.querySelector('.phat-btn-txt').textContent = buttonText; }
     if (skillCache.buttonIcon !== buttonIcon) { skillCache.buttonIcon = buttonIcon; phatBtn.querySelector('.phat-btn-ico').textContent = buttonIcon; }
@@ -12352,7 +12775,7 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
     if (event.code === 'KeyP' && canPause()) { event.preventDefault(); setPaused(true); return; }
     if (state === 'running') {
       if (['Space', 'ArrowUp', 'KeyW'].includes(event.code)) { event.preventDefault(); jump(event.repeat); }
-      else if (['KeyE', 'KeyS'].includes(event.code) && (tpRun || selectedCharacter === 'phat' || selectedCharacter === 'quang' || selectedCharacter === 'duongtao' || selectedCharacter === 'buibang' || selectedCharacter === 'onghai' || toduyBuddhaOn())) { event.preventDefault(); if (!event.repeat) { if (tpRun) tpPress(); else if (selectedCharacter === 'onghai') activateOnghaiDuy(); else if (selectedCharacter === 'buibang') bbToggle(); else if (selectedCharacter === 'quang') activateQuangSkill(); else if (selectedCharacter === 'duongtao') activateDuongTaoPunch(); else if (toduyBuddhaOn()) tdCastSlash(); else phatActivate(false); } }
+      else if (['KeyE', 'KeyS'].includes(event.code) && (tpRun || selectedCharacter === 'phat' || selectedCharacter === 'quang' || selectedCharacter === 'duongtao' || selectedCharacter === 'buibang' || selectedCharacter === 'onghai' || toduyBuddhaOn() || trongNobleOn())) { event.preventDefault(); if (!event.repeat) { if (tpRun) tpPress(); else if (selectedCharacter === 'onghai') activateOnghaiDuy(); else if (selectedCharacter === 'buibang') bbToggle(); else if (selectedCharacter === 'quang') activateQuangSkill(); else if (selectedCharacter === 'duongtao') activateDuongTaoPunch(); else if (toduyBuddhaOn()) tdCastSlash(); else if (trongNobleOn()) tnHoaVai(); else phatActivate(false); } }
       return;
     }
     if (event.target && event.target.tagName === 'BUTTON') return; // nút đang focus tự xử lý Space/Enter
@@ -12455,7 +12878,7 @@ const visitedCount = allMaps.filter(m => achv.visitedMaps.includes(m)).length;
     get score() { return score; },
     get state() { return state; },
     set state(v) { state = v; },
-    get skillActive() { return state === 'running' && elapsedRun < skillActiveUntil && skillTriggered; },
+    get skillActive() { return (state === 'running' && elapsedRun < skillActiveUntil && skillTriggered) || tnFormNow(); },   // V28.1: Hóa Vai cũng miễn nhiễm
     player,
     get groundY() { return groundY; },
     get width() { return width; },
