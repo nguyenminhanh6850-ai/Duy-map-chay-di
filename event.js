@@ -41,7 +41,7 @@
     //  • hoặc đặt cứng, ví dụ: '2026-11-27T00:00:00+07:00'  (chuỗi ISO) hay 1790000000000 (ms)
     START_AT: null,
 
-    DURATION_MS: 7 * 24 * 60 * 60 * 1000,  // đúng 7 ngày (tính theo giờ server Firebase — serverNow())
+    DURATION_MS: 10 * 24 * 60 * 60 * 1000,  // đúng 10 ngày (tính theo giờ server Firebase — serverNow())
     GOAL: 10000000,                        // mục tiêu CHÍNH THỨC toàn server (m)
     MAX_GOAL: 10000000,                    // = GOAL (đã bỏ cơ chế thanh Vượt Ngưỡng)
     MIN_BEST: 1000,                        // kỷ lục cá nhân tối thiểu để đóng góp & mở khóa sự kiện
@@ -983,7 +983,7 @@
     // Tiến độ toàn server: 0 → 10.000.000m (xanh) · vạch đích rực sáng ở cuối thanh
     const gBox = el('div', 'bp-box');
     const gHead = el('div', 'bp-head');
-    gHead.appendChild(el('span', '', '🥷 TỔNG MÉT TOÀN SERVER'));
+    gHead.appendChild(el('span', '', '🎯 TỔNG MÉT TOÀN SERVER'));
     totalNumEl = el('b', 'px');
     gHead.appendChild(totalNumEl);
     gBox.appendChild(gHead);
