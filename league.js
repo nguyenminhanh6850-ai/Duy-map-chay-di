@@ -48,7 +48,8 @@
      duyquandoi: {crystal: 35, coin: 1000},
      vietsiume: {crystal: 35, coin: 700},
      erikamarching: {crystal: 35, coin: 500},
-     trongcomeback: {crystal: 35, coin: 800}
+     trongcomeback: {crystal: 35, coin: 800},
+     welcometopet: {crystal: 50 , coin: 1000}
   };
   const GIFT_FETCH_TIMEOUT = 6000; // chờ tối đa 6 giây khi hỏi Firebase
 
