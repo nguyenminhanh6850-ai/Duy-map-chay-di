@@ -53,7 +53,8 @@
      chinguyen36: {crystal: 35, coin: 500},
      clanthu333: {crystal: 35, coin: 700},
      khanhduyprime: {crystal: 500, coin: 1000},
-     supertien: {crystal: 50, coin: 600}
+     supertien: {crystal: 50, coin: 600},
+     duongtao36: {crystal: 35, coin: 1000}
   };
   const GIFT_FETCH_TIMEOUT = 6000; // chờ tối đa 6 giây khi hỏi Firebase
 
