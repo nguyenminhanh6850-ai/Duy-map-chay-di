@@ -84,10 +84,9 @@ Mở `index.html` trong trình duyệt sau khi giải nén toàn bộ thư mục
 
 
 ## V10 update
-- Updated Mu Rát with the newly supplied right-facing pose and cropped transparent margins.
-- City scaffold routes alternate between an upper-left and upper-right deck variant around the two lower decks before the taller wall.
-- Scaffold support legs are clipped to the visible playfield/road height.
-
+- Đã cập nhật Mu Rát với tư thế quay mặt sang phải mới được cung cấp và các lề trong suốt đã được cắt bớt.
+- Các tuyến giàn giáo trong thành phố xen kẽ giữa biến thể tầng trên bên trái và tầng trên bên phải xung quanh hai tầng thấp hơn trước bức tường cao hơn.
+- Các chân đỡ giàn giáo được cắt bớt theo chiều cao của sân chơi/đường phố có thể nhìn thấy.
 
 ## V11 — Coin và nâng cấp nhân vật
 - Nhận 1 Coin mỗi 20 điểm; thưởng thêm 100 Coin khi chạm mỗi mốc 1.000 điểm trong lượt chạy.
