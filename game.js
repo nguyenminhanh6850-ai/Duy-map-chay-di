@@ -92,13 +92,14 @@
     tan: { name: 'Tân', src: 'assets/tan.png' },
     phat: { name: 'Phát', src: 'assets/phat.png' },
     onghai: { name: 'Ông Hai', src: 'assets/ong-hai.png' },
-    trongjet: { name: 'Trọng Jet Jet', src: 'assets/trong-jet-jet.png' },
+    
     buibang: { name: 'Bùi Bằng', src: 'assets/bui-bang.png' },   // [BÙI BẰNG]
     ryomen: { name: 'Ryomen Nguyện', src: 'assets/ryomen-nguyen.png' },   // [RYOMEN]
     nguyen: { name: 'Nguyện', src: 'assets/nguyen.png' },   // [NGUYỆN] bản gốc, tách biệt hoàn toàn với ryomen
     messi: { name: 'Messi Văn phòng', src: 'assets/messi-van-phong.png' },   // [MESSI]
     viet: { name: 'Việt', src: 'assets/viet.png' },   // [VIỆT]
     supertien: { name: 'Super Tiến', src: 'assets/super-tien.png' },   // [SUPER TIẾN] V28.5
+    trongjet: { name: 'Trọng Jet Jet', src: 'assets/trong-jet-jet.png' },
     tien: { name: 'Tiến', src: 'assets/tien.png' },
     quang: { name: 'Quang', src: 'assets/quang.png' },
     duongtao: { name: 'Dương Tào', src: 'assets/duong-tao.png' },
