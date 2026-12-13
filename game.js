@@ -92,7 +92,6 @@
     tan: { name: 'Tân', src: 'assets/tan.png' },
     phat: { name: 'Phát', src: 'assets/phat.png' },
     onghai: { name: 'Ông Hai', src: 'assets/ong-hai.png' },
-    
     buibang: { name: 'Bùi Bằng', src: 'assets/bui-bang.png' },   // [BÙI BẰNG]
     ryomen: { name: 'Ryomen Nguyện', src: 'assets/ryomen-nguyen.png' },   // [RYOMEN]
     nguyen: { name: 'Nguyện', src: 'assets/nguyen.png' },   // [NGUYỆN] bản gốc, tách biệt hoàn toàn với ryomen
