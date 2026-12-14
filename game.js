@@ -103,7 +103,7 @@
     quang: { name: 'Quang', src: 'assets/quang.png' },
     duongtao: { name: 'Dương Tào', src: 'assets/duong-tao.png' },
     trongriding: { name: 'Trọng Riding', src: 'assets/trong-riding.png' },
-    phatgoku: { name: 'Phát Goku', src: 'assets/phat-goku.png' }
+    phatgoku: { name: 'Phát Goku', src: 'assets/phat-goku-1.png' }
   };
   let selectedCharacter = 'duy';
   // [PROFILE] Avatar
