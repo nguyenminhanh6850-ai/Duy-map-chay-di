@@ -92,13 +92,13 @@
     tan: { name: 'Tân', src: 'assets/tan.png' },
     phat: { name: 'Phát', src: 'assets/phat.png' },
     onghai: { name: 'Ông Hai', src: 'assets/ong-hai.png' },
-    trongjet: { name: 'Trọng Jet Jet', src: 'assets/trong-jet-jet.png' },
     buibang: { name: 'Bùi Bằng', src: 'assets/bui-bang.png' },   // [BÙI BẰNG]
     ryomen: { name: 'Ryomen Nguyện', src: 'assets/ryomen-nguyen.png' },   // [RYOMEN]
     messi: { name: 'Messi Văn phòng', src: 'assets/messi-van-phong.png' },   // [MESSI]
     viet: { name: 'Việt', src: 'assets/viet.png' },   // [VIỆT]
     nguyen: { name: 'Nguyện', src: 'assets/nguyen.png' },   // [NGUYỆN] bản gốc, tách biệt hoàn toàn với ryomen
-    supertien: { name: 'Super Tiến', src: 'assets/super-tien.png' },   // [SUPER TIẾN] V28.5
+    supertien: { name: 'Super Tiến', src: 'assets/super-tien.png' },
+    trongjet: { name: 'Trọng Jet Jet', src: 'assets/trong-jet-jet.png' },
     tien: { name: 'Tiến', src: 'assets/tien.png' },
     quang: { name: 'Quang', src: 'assets/quang.png' },
     duongtao: { name: 'Dương Tào', src: 'assets/duong-tao.png' },
@@ -345,7 +345,7 @@
     }
   };
   const upgradeShowcaseInfo = {
-    phatgoku: { image: 'assets/phat-goku.png', skill: 'BỂ KI · 5 TRẠNG THÁI', baseCooldown: 3, upgradedCooldown: 3, baseDuration: 8, upgradedDuration: 10.5, description: 'Nạp Ki, bắn Kamehameha và tiến hóa qua 5 trạng thái từ Dạng Gốc đến Bản Năng Vô Cực trong một ván.' },
+    phatgoku: { image: 'assets/phat-goku-1.png', skill: 'BỂ KI · 5 TRẠNG THÁI', baseCooldown: 3, upgradedCooldown: 3, baseDuration: 8, upgradedDuration: 10.5, description: 'Nạp Ki, bắn Kamehameha và tiến hóa qua 5 trạng thái từ Dạng Gốc đến Bản Năng Vô Cực trong một ván.' },
     duy: { image: 'assets/nhan-vat.png', skill: 'HÀNH QUÂN', baseCooldown: 36, upgradedCooldown: 30, baseDuration: 12, upgradedDuration: 15, description: 'Miễn nhiễm chướng ngại vật trong thời gian kỹ năng.' },
     trong: { image: 'assets/trong-set.png', skill: 'SẤM SÉT', baseCooldown: 40, upgradedCooldown: 35, baseDuration: 15, upgradedDuration: 18, description: 'Gọi sét phá hủy chướng ngại vật và miễn nhiễm va chạm trong thời gian kỹ năng.',
       skinSkill: 'KHỞI NGHĨA PTT', skinDescription: 'Bệ Cờ PTT mỗi 1.500m (Lv2: 1.300m), mỗi lần chạm mốc kế tiếp +50m (tối đa 8 lần). Cứ 3 lần Khởi Nghĩa hồi +1 Giáp. Khởi Nghĩa 15s (Lv3: 18s), cuối chiêu có đòn Tam Long Hợp Kích. Sau chiêu: 8s Hộ Vệ đỡ đòn 1 lần và kỹ năng chủ động HÓA VAI 4,5s.' },
