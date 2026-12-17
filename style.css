@@ -1152,7 +1152,7 @@ button.pf-av:active { transform: scale(.95); }
   background: radial-gradient(circle, rgba(73, 227, 255, .34), transparent 70%);
 }
 .char-card[data-key="trongriding"] .card-art::after,
-.char-card[data-key="trieudoku"] }
+.char-card[data-key="trieudoku"] .card-art::after }
   content: "⚡ LIMITED ⚡";
   color: #ffd34d;
   border-color: rgba(73, 227, 255, .9);
