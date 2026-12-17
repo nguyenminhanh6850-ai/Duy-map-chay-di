@@ -750,13 +750,13 @@
   }
 
   // =========================================================
-  //  🎁 QUÀ ÔNG DUY (V30) — cả server góp Coin mừng Giáng Sinh. MUỐN SỬA? Chỉ cần sửa khối GIFT_DUY.
+  //  🎁 QUÀ ÔNG DUY (V28.9) — cả server góp Coin mừng Giáng Sinh. MUỐN SỬA? Chỉ cần sửa khối GIFT_DUY.
   // =========================================================
   const GIFT_DUY = {
     PATH: 'events/tang_qua_ong_duy_1m_v1',      // totalCoin · donors/{uid}: { name, coin, updatedAt }
     END_AT: '2026-12-25T23:59:59+07:00',        // tính theo serverNow(); hết giờ khóa góp, vẫn nhận bù quà
     MIN_BEST: 1000,
-    GOAL: 1000000,
+    GOAL: 2000000,
     TOP_N: 10,
     AMOUNTS: [1000, 5000, 10000, 50000],
     MILESTONES: [
