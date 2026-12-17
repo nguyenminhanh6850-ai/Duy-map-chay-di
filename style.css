@@ -1142,7 +1142,7 @@ button.pf-av:active { transform: scale(.95); }
 
 /* Trọng Riding — Limited đen sấm sét */
 .char-card[data-key="trongriding"],
-.char-card[data-key="trieudoku"] {{
+.char-card[data-key="trieudoku"] {
   --accent: #49e3ff;
   border-color: #49e3ff;
   background: linear-gradient(180deg, #18323d 0%, #101820 100%);
@@ -1151,7 +1151,8 @@ button.pf-av:active { transform: scale(.95); }
 .char-card[data-key="trongriding"] .card-art::before {
   background: radial-gradient(circle, rgba(73, 227, 255, .34), transparent 70%);
 }
-.char-card[data-key="trongriding"] .card-art::after {
+.char-card[data-key="trongriding"] .card-art::after,
+.char-card[data-key="trieudoku"] }
   content: "⚡ LIMITED ⚡";
   color: #ffd34d;
   border-color: rgba(73, 227, 255, .9);
