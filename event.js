@@ -763,12 +763,12 @@
       { target: 100000,  personal: 1000,  reward: { crystal: 125 } },
       { target: 300000,  personal: 3000,  reward: { key: 3, crystal: 100 } },
       { target: 500000,  personal: 5000,  reward: { items: ALL4(5) } },
-      { target: 1000000, personal: 10000, reward: { doku: true } }
+      { target: 2000000, personal: 50000, reward: { doku: true } }
     ],
     LINES: {
       open: [
-        'Giáng sinh tới nơi rồi! Cả server góp đủ 1.000.000 Coin thì Ông Duy thả Triều Doku ra cho chơi!',
-        'Tiền nong không quan trọng, quan trọng là tấm lòng... và 1 triệu Coin nhé các cháu!',
+        'Giáng sinh tới nơi rồi! Cả server góp đủ 2.000.000 Coin thì Ông Duy thả Triều Deku ra cho chơi!',
+        'Tiền nong không quan trọng, quan trọng là tấm lòng... và 2 triệu Coin nhé các cháu!',
         'Chan pa đang đợi quà Noel đây, ai góp nhiều vinh danh trên bảng vàng!'
       ],
       donate: [
@@ -872,12 +872,12 @@
   }
 
   function giftRewardLines(r) {
-    return r.doku ? ['⚡ Nhân vật giới hạn: Triều Doku (vĩnh viễn)'] : rewardLines(r);
+    return r.doku ? ['⚡ Nhân vật giới hạn: Triều Deku (vĩnh viễn)'] : rewardLines(r);
   }
   function giftClaim(ms) {
     if (!ms || !giftClaimable(ms)) return;
     if (ms.reward.doku && typeof GB.unlockTrieuDoku !== 'function') {
-      GB.showToast('Phiên bản game chưa hỗ trợ Triều Doku. Hãy cập nhật game.js.');
+      GB.showToast('Phiên bản game chưa hỗ trợ Triều Deku. Hãy cập nhật game.js.');
       return;
     }
     const list = giftClaimedList();
