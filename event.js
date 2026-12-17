@@ -2006,7 +2006,7 @@
     GIFT_DUY.MILESTONES.forEach((ms) => {
       const mark = el('i', 'gf-mark');
       mark.style.left = (ms.target / GIFT_DUY.GOAL) * 100 + '%';
-      mark.appendChild(el('span', '', ms.target >= 1000000 ? '1M' : `${ms.target / 1000}K`));
+      mark.appendChild(el('span', '', ms.target >= 2000000 ? '1M' : `${ms.target / 2000}K`));
       bar.appendChild(mark);
     });
     fund.appendChild(bar);
