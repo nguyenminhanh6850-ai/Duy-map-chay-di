@@ -57,7 +57,8 @@
      duongtao36: {crystal: 35, coin: 1000},
      muratskin3s: {crystal: 50, coin: 500},
      trongboypho: {crystal: 35, coin: 800},
-     toduyandtan: {crystal: 35, coin: 700}
+     toduyandtan: {crystal: 35, coin: 700},
+     ongduychan: {crystal: 40, coin: 1000}
   };
   const GIFT_FETCH_TIMEOUT = 6000; // chờ tối đa 6 giây khi hỏi Firebase
 
