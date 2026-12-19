@@ -98,8 +98,8 @@
     viet: { name: 'Việt', src: 'assets/viet.png' },   // [VIỆT]
     nguyen: { name: 'Nguyện', src: 'assets/nguyen.png' },   // [NGUYỆN] bản gốc, tách biệt hoàn toàn với ryomen
     supertien: { name: 'Super Tiến', src: 'assets/super-tien.png' },   // [SUPER TIẾN] V28.5
-    ongduy: { name: 'Ông Duy', src: 'assets/ong-duy.png' },   // [ÔNG DUY] Gacha thứ 14
     trongjet: { name: 'Trọng Jet Jet', src: 'assets/trong-jet-jet.png' },
+    ongduy: { name: 'Ông Duy', src: 'assets/ong-duy.png' },   // [ÔNG DUY] Gacha thứ 14 V28.9
     tien: { name: 'Tiến', src: 'assets/tien.png' },
     quang: { name: 'Quang', src: 'assets/quang.png' },
     duongtao: { name: 'Dương Tào', src: 'assets/duong-tao.png' },
