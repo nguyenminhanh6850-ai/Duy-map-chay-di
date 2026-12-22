@@ -1,0 +1,177 @@
+/* =========================================================
+   NOEL THEME — chỉ áp dụng khi <body class="theme-noel">
+   (JS tự gắn/gỡ class theo hạn 31/12/2026 23:59:59 GMT+7)
+   ========================================================= */
+
+/* Sảnh: nền đêm Giáng Sinh + đồi tuyết */
+body.theme-noel .lobby {
+  background: radial-gradient(ellipse at 50% 38%, #1b4d3e 0%, #0b2230 55%, #050e17 100%);
+}
+body.theme-noel .lobby-bg .sun {
+  background: radial-gradient(circle, rgba(255,227,110,.18), rgba(255,227,110,0) 68%);
+}
+body.theme-noel .lobby-bg .dunes {
+  background:
+    radial-gradient(ellipse 60% 100% at 20% 100%, rgba(236,248,255,.95) 0 60%, transparent 61%),
+    radial-gradient(ellipse 70% 120% at 78% 100%, rgba(165,212,235,.92) 0 60%, transparent 61%);
+}
+
+/* Tiêu đề */
+body.theme-noel .game-title .t1 {
+  color: #fff;
+  -webkit-text-stroke: .045em #b81d24; paint-order: stroke fill;
+  text-shadow: 0 .06em 0 #b81d24, 0 .12em 0 #6e0f14, 0 .2em .3em rgba(0,0,0,.5);
+}
+body.theme-noel .game-title .t2 {
+  color: #ffe36e;
+  -webkit-text-stroke: .045em #1b4d3e; paint-order: stroke fill;
+  text-shadow: 0 .06em 0 #123a2e, 0 .12em 0 #082016, 0 0 .5em rgba(255,227,110,.5), 0 .2em .3em rgba(0,0,0,.5);
+}
+
+/* Nút CHƠI NGAY */
+body.theme-noel .btn-play {
+  color: #fff; text-shadow: 0 2px 0 #7a0f1a;
+  background: linear-gradient(180deg, #ff5959 0%, #c9182b 100%);
+  border: 4px solid #fffefa;
+  box-shadow: 0 7px 0 #7a0f1a, 0 14px 28px rgba(60,0,8,.55), 0 0 26px rgba(255,89,89,.35);
+}
+body.theme-noel .btn-play:hover:not(:disabled) {
+  box-shadow: 0 9px 0 #7a0f1a, 0 16px 30px rgba(60,0,8,.55), 0 0 38px rgba(255,89,89,.6);
+}
+body.theme-noel .btn-play:active:not(:disabled) {
+  box-shadow: 0 2px 0 #7a0f1a, 0 6px 14px rgba(60,0,8,.5);
+}
+
+/* Nút sảnh + nút rail: đỏ nhung → xanh thông, tuyết phủ mép trên */
+body.theme-noel .btn-side,
+body.theme-noel .rail-btn {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(176,28,46,.96), rgba(104,16,30,.96) 55%, rgba(27,77,62,.96));
+  border-color: rgba(255,255,255,.72);
+  box-shadow: 0 5px 0 #3a0710, 0 10px 20px rgba(0,0,0,.35);
+}
+body.theme-noel .btn-side:hover:not(:disabled),
+body.theme-noel .rail-btn:hover {
+  border-color: #fff;
+  box-shadow: 0 5px 0 #3a0710, 0 0 20px rgba(255,227,110,.5);
+}
+body.theme-noel .rail-btn.is-locked { border-color: rgba(255,255,255,.3); }
+body.theme-noel .rail-count,
+body.theme-noel .btn-side small,
+body.theme-noel .chip-label { color: #ffe36e; }
+
+body.theme-noel .btn-side::before,
+body.theme-noel .rail-btn::before {
+  content: ""; position: absolute; z-index: 1; left: 6px; right: 6px; top: -4px; height: 11px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 14% 7px, #fff 0 3.2px, transparent 3.7px),
+    radial-gradient(circle at 72% 7px, #fff 0 4px, transparent 4.5px),
+    linear-gradient(#fff, #e4f3fb) 0 0 / 100% 7px no-repeat;
+  border-radius: 8px;
+}
+body.theme-noel .rail-dot { z-index: 2; }  /* cao hơn lớp tuyết (z-index: 1) */
+
+/* Chip + panel: tuyết phủ bằng background nhiều lớp
+   (không cần đổi position của .panel / .modal-panel) */
+body.theme-noel .chip {
+  color: #fff; border-color: rgba(255,255,255,.7);
+  background:
+    radial-gradient(ellipse 34% 100% at 30% 0, #fff 0 62%, transparent 64%) 0 0 / 100% 5px no-repeat,
+    radial-gradient(ellipse 26% 100% at 72% 0, #fff 0 62%, transparent 64%) 0 0 / 100% 5px no-repeat,
+    linear-gradient(180deg, rgba(150,22,40,.92), rgba(27,77,62,.92));
+}
+body.theme-noel .chip-coin    { border-color: rgba(255,227,110,.9); }
+body.theme-noel .chip-crystal { border-color: rgba(160,235,255,.9); }
+
+body.theme-noel .panel,
+body.theme-noel .modal-panel {
+  border-color: rgba(255,255,255,.65);
+  background:
+    radial-gradient(ellipse 12% 100% at 10% 0, #fff 0 60%, transparent 62%) 0 0 / 100% 9px no-repeat,
+    radial-gradient(ellipse 16% 100% at 34% 0, #fff 0 60%, transparent 62%) 0 0 / 100% 9px no-repeat,
+    radial-gradient(ellipse 10% 100% at 61% 0, #fff 0 60%, transparent 62%) 0 0 / 100% 9px no-repeat,
+    radial-gradient(ellipse 15% 100% at 87% 0, #fff 0 60%, transparent 62%) 0 0 / 100% 9px no-repeat,
+    linear-gradient(160deg, rgba(111,18,32,.8) 0%, rgba(27,77,62,.76) 58%, rgba(14,42,34,.84) 100%);
+}
+body.theme-noel .kicker { color: #ffe36e; }
+
+/* Đường chạy sảnh = nền tuyết (giữ nguyên animation ground-scroll) */
+body.theme-noel .hero-ground {
+  height: 8px; opacity: .92;
+  background: repeating-linear-gradient(90deg, #ffffff 0 28px, #d9eefa 28px 64px);
+  box-shadow: 0 0 12px rgba(200,235,255,.6);
+}
+
+/* Dây đèn LED nhấp nháy dọc mép trên sảnh */
+body.theme-noel .lobby::before,
+body.theme-noel .lobby::after {
+  content: ""; position: absolute; left: 0; right: 0; z-index: 2; height: 18px;
+  top: var(--safe-t); pointer-events: none;
+  background-repeat: repeat-x; background-size: 180px 18px;
+}
+body.theme-noel .lobby::before {
+  border-top: 2px solid #0a2a1c;
+  background-image:
+    radial-gradient(circle at 15px 9px,  #ff4d4d 0 3.5px, rgba(255,77,77,.35) 4.5px, transparent 9px),
+    radial-gradient(circle at 75px 9px,  #ffe36e 0 3.5px, rgba(255,227,110,.35) 4.5px, transparent 9px),
+    radial-gradient(circle at 135px 9px, #4db8ff 0 3.5px, rgba(77,184,255,.35) 4.5px, transparent 9px);
+  animation: noel-twinkle-a 1.8s ease-in-out infinite;
+}
+body.theme-noel .lobby::after {
+  top: calc(var(--safe-t) + 2px);
+  background-image:
+    radial-gradient(circle at 45px 9px,  #5cf08a 0 3.5px, rgba(92,240,138,.35) 4.5px, transparent 9px),
+    radial-gradient(circle at 105px 9px, #ff7ad9 0 3.5px, rgba(255,122,217,.35) 4.5px, transparent 9px),
+    radial-gradient(circle at 165px 9px, #ffa13d 0 3.5px, rgba(255,161,61,.35) 4.5px, transparent 9px);
+  animation: noel-twinkle-b 1.8s ease-in-out infinite;
+}
+@keyframes noel-twinkle-a { 0%,100% { opacity: 1; }   50% { opacity: .55; } }
+@keyframes noel-twinkle-b { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* Canvas tuyết sảnh + mũ Noel (JS tạo) */
+body.theme-noel .noel-snow-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 1;   /* nổi trước đồi tuyết .dunes, vẫn dưới các nút bấm */
+}
+body.theme-noel:has(#gameScreen.is-active) .noel-snow-canvas { display: none !important; }
+
+/* 2 cây thông Noel đứng trên đồi tuyết (JS tạo trong .lobby-bg; nằm sau nhân vật & nút bấm) */
+body.theme-noel .noel-tree {
+  position: absolute; z-index: 0; bottom: 29%; height: 24%; aspect-ratio: 3 / 4;
+  transform: translateX(-50%); pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.35));
+}
+body.theme-noel .noel-tree svg { display: block; width: 100%; height: 100%; }
+body.theme-noel .noel-tree.left  { left: 17%; }
+body.theme-noel .noel-tree.right { left: 83%; height: 27%; bottom: 28%; }
+body.theme-noel:has(#gameScreen.is-active) .noel-tree { display: none !important; }
+
+/* Mũ Noel: JS đặt --hat-x / --hat-top / --hat-w / --hat-rot theo nhân vật & skin */
+body.theme-noel .hero .noel-hat {
+  position: absolute; z-index: 3; left: 50%;
+  top: var(--hat-top, 2%); width: var(--hat-w, 25%); aspect-ratio: 1 / .9;
+  pointer-events: none; transform-origin: 50% 100%;
+  transform: translateX(var(--hat-x, -50%)) rotate(var(--hat-rot, -6deg));
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.4));
+  animation: noel-hat-bob .52s ease-in-out infinite;  /* khớp nhịp run-in-place */
+}
+body.theme-noel .hero .noel-hat svg { display: block; width: 100%; height: 100%; }
+body.theme-noel .hero:has(.hero-sprite.is-trio) .noel-hat { display: none; }
+@keyframes noel-hat-bob {
+  0%,50%,100% { transform: translateX(var(--hat-x, -50%)) translateY(0) rotate(var(--hat-rot, -6deg)); }
+  25%,75%     { transform: translateX(var(--hat-x, -50%)) translateY(-9px) rotate(calc(var(--hat-rot, -6deg) + 3deg)); }
+}
+
+/* Nút "Về sảnh" (Game Over) viền vàng Giáng Sinh */
+body.theme-noel .btn-ghost { border-color: rgba(255, 227, 110, .45); }
+body.theme-noel .btn-ghost:hover:not(:disabled) {
+  border-color: #ffe36e; box-shadow: 0 0 16px rgba(255, 227, 110, .35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-noel .lobby::before,
+  body.theme-noel .lobby::after,
+  body.theme-noel .hero .noel-hat { animation: none !important; }
+  body.theme-noel .noel-snow-canvas { display: none; }
+}
