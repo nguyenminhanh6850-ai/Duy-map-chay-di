@@ -98,15 +98,15 @@
     viet: { name: 'Việt', src: 'assets/viet.png' },   // [VIỆT]
     nguyen: { name: 'Nguyện', src: 'assets/nguyen.png' },   // [NGUYỆN] bản gốc, tách biệt hoàn toàn với ryomen
     supertien: { name: 'Super Tiến', src: 'assets/super-tien.png' },   // [SUPER TIẾN] V28.5
-    toduytanjiro: { name: 'Tô Duy Tanjiro', src: 'assets/to-duy-tanjiro.png' },
     trongjet: { name: 'Trọng Jet Jet', src: 'assets/trong-jet-jet.png' },
-    ongduy: { name: 'Ông Duy', src: 'assets/ong-duy.png' },   // [ÔNG DUY] Gacha thứ 14
+    ongduy: { name: 'Ông Duy', src: 'assets/ong-duy.png' },   // [ÔNG DUY] Gacha thứ 14 V29
     tien: { name: 'Tiến', src: 'assets/tien.png' },
     quang: { name: 'Quang', src: 'assets/quang.png' },
     duongtao: { name: 'Dương Tào', src: 'assets/duong-tao.png' },
     trongriding: { name: 'Trọng Riding', src: 'assets/trong-riding.png' },
-    phatgoku: { name: 'Phát Goku', src: 'assets/phat-goku-1.png' }   ,
-    trieudoku: { name: 'Triều Deku', src: 'assets/trieu-doku-1.png' }
+    phatgoku: { name: 'Phát Goku', src: 'assets/phat-goku-1.png' },
+    trieudoku: { name: 'Triều Deku', src: 'assets/trieu-doku-1.png' },
+    toduytanjiro: { name: 'Tô Duy Tanjiro', src: 'assets/to-duy-tanjiro.png' } //V29.1
   };
   let selectedCharacter = 'duy';
   // [PROFILE] Avatar
