@@ -1167,6 +1167,7 @@ button.pf-av:active { transform: scale(.95); }
 /* Trọng Riding — Limited đen sấm sét */
 .char-card[data-key="trongriding"],
 .char-card[data-key="toduytanjiro"],
+.char-card[data-key="phatayanokoji"],
 .char-card[data-key="trieudoku"] {
   --accent: #49e3ff;
   border-color: #49e3ff;
@@ -1174,9 +1175,11 @@ button.pf-av:active { transform: scale(.95); }
   box-shadow: 0 0 0 1px rgba(73, 227, 255, .3), 0 8px 22px rgba(73, 227, 255, .12);
 }
 .char-card[data-key="trongriding"] .card-art::before,
+.char-card[data-key="phatayanokoji"] .card-art::before
 .char-card[data-key="toduytanjiro"] .card-art::before {
   background: radial-gradient(circle, rgba(73, 227, 255, .34), transparent 70%);
 }
+.char-card[data-key="phatayanokoji"] .card-art::after,
 .char-card[data-key="toduytanjiro"] .card-art::after,
 .char-card[data-key="trongriding"] .card-art::after,
 .char-card[data-key="trieudoku"] .card-art::after {
@@ -1188,6 +1191,7 @@ button.pf-av:active { transform: scale(.95); }
 }
 
 /* Nhãn chung ở góc trên phải của ảnh nhân vật */
+.char-card[data-key="phatayanokoji"] .card-art::after,
 .char-card[data-key="quang"] .card-art::after,
 .char-card[data-key="duongtao"] .card-art::after,
 .char-card[data-key="toduytanjiro"] .card-art::after,
@@ -1211,6 +1215,8 @@ button.pf-av:active { transform: scale(.95); }
 }
 
 /* Không để nhãn đặc biệt đè lên nhãn KHÓA sẵn có */
+.char-card.is-locked[data-key="phatayanokoji"] .card-art::after,
+.char-card.is-locked[data-key="toduytanjiro"] .card-art::after,
 .char-card.is-locked[data-key="quang"] .card-art::after,
 .char-card.is-locked[data-key="duongtao"] .card-art::after,
 .char-card.is-locked[data-key="trongriding"] .card-art::after,
