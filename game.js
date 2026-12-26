@@ -488,9 +488,9 @@
   const paShieldSprite = new Image(); paShieldSprite.src = 'assets/duy-quan-doi.png';
   const paSpikeSprite = new Image(); paSpikeSprite.src = 'assets/to-duy.png';
   // Chỉnh 3 hằng số này cho khớp ảnh ngồi thật (tỉ lệ theo khung ảnh)
-  const PA_SIT_H = 1.0;                     // cao ảnh ngồi so với player.height
+  const PA_SIT_H = 0.7;                     // cao ảnh ngồi so với player.height
   const PA_SEAT = 0.68;                     // vị trí mông (từ đỉnh ảnh)
-  const PA_EYE = { x: 0.52, y: 0.2, dx: 0.07 };
+  const PA_EYE = { x: 0.53, y: 0.17, dx: 0.05 };
   const PA_LINES = {
     start: ['Bình đẳng chỉ là một ảo tưởng. Chúng ta đang sống trong một thế giới chỉ trọng dụng thực lực.', 'Nếu hiểu rõ luật chơi, ta có thể biến mọi sự bất công thành vũ khí của riêng mình.', 'Muốn che giấu tài năng thực sự thì cũng cần một tài năng rất lớn.'],
     tool: ['Tất cả mọi người, không ngoại trừ ai, đều chỉ là công cụ.', 'Hãy tỏa sáng vì tôi một chút nào.', 'Cậu là quân cờ hữu dụng nhất lúc này đấy.', 'Tôi chưa từng coi các người là đồng minh. Không một giây nào.'],
