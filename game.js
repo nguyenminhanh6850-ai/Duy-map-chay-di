@@ -104,10 +104,10 @@
     quang: { name: 'Quang', src: 'assets/quang.png' },
     duongtao: { name: 'Dương Tào', src: 'assets/duong-tao.png' },
     trongriding: { name: 'Trọng Riding', src: 'assets/trong-riding.png' },
-    phatayanokoji: { name: 'Phát Ayanokoji', src: 'assets/phat-ayanokoji-1.png' },
     phatgoku: { name: 'Phát Goku', src: 'assets/phat-goku-1.png' },
     trieudoku: { name: 'Triều Deku', src: 'assets/trieu-doku-1.png' },
-    toduytanjiro: { name: 'Tô Duy Tanjiro', src: 'assets/to-duy-tanjiro.png' } //V29.1
+    toduytanjiro: { name: 'Tô Duy Tanjiro', src: 'assets/to-duy-tanjiro.png' }, //V29.1
+    phatayanokoji: { name: 'Phát Ayanokoji', src: 'assets/phat-ayanokoji-1.png' } //V29.2 sắp tới
   };
   let selectedCharacter = 'duy';
   // [PROFILE] Avatar
