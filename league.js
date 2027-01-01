@@ -61,7 +61,8 @@
      ongduychan: {crystal: 40, coin: 1000},
      noel26vuive: {crystal: 175, coin: 3600},
      ilovemyself: {crystal: 50, coin: 500},
-     rutthebaira: {crystal: 35, coin: 600}
+     rutthebaira: {crystal: 35, coin: 600},
+     newyear2027: {crystal: 125, coin: 2027}
                   
   };
   const GIFT_FETCH_TIMEOUT = 6000; // chờ tối đa 6 giây khi hỏi Firebase
